@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+  <link rel="preconnect" href="https://i.postimg.cc">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
@@ -63,7 +63,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { min-width: 320px; scroll-behavior: smooth; }
 
     body {
@@ -368,7 +367,6 @@
     }
 
     .sats-widget-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .sats-widget-label { color: rgba(255,255,255,.72); font-size: 9px; }
 
     .sats-widget-value {
       display: block;
@@ -610,7 +608,6 @@
 
     .project-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .project-main { position: relative; z-index: 1; min-width: 0; flex: 1; overflow-wrap: anywhere; }
-
     .project-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
 
     .project-name {
@@ -681,7 +678,6 @@
     }
 
     .tool-card.support-card { background: linear-gradient(145deg,var(--surface),var(--mint-soft)); }
-
     .tool-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
     .tool-card-head h2 { margin: 0; font: 700 15px "Manrope",sans-serif; letter-spacing: -.045em; }
     .tool-card-head p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
@@ -700,7 +696,6 @@
     }
 
     .support-card .tool-card-icon { color: #00a97e; }
-
     .support-description { margin: 0 0 13px; color: var(--muted); font-size: 9px; line-height: 1.55; }
 
     .support-open {
@@ -1083,7 +1078,7 @@
             <span class="quick-arrow" aria-hidden="true">↗</span>
           </button>
 
-          <section class="sats-widget" aria-label="Satoshis per US dollar">
+          <section class="sats-widget" aria-label="Live satoshis per US dollar">
             <div class="sats-widget-top">
               <div>
                 <strong class="sats-widget-value" id="satsPerDollar" aria-live="polite">Loading…</strong>
@@ -1098,7 +1093,7 @@
             <p class="sats-widget-mode" id="satsMode" aria-live="polite">Mode: <strong id="satsModeText">Ready to hold</strong></p>
             <div class="sats-widget-details">
               <span id="satsBchPrice">BCH price: —</span>
-              <span id="satsStatus" role="status">Updating</span>
+              <span id="satsStatus" role="status"></span>
             </div>
           </section>
 
@@ -1232,7 +1227,7 @@
           <div class="calc-result"><span>MARKET CAP · BCH</span><strong id="outBch">Ƀ0.00</strong></div>
           <div class="calc-result"><span>MARKET CAP · USD</span><strong id="outUsd">Unavailable</strong></div>
         </div>
-        <p class="rate-status" id="rateStatus" role="status">Loading BCH/USD rate…</p>
+        <p class="rate-status" id="rateStatus" role="status">Connecting to live BCH/USD price…</p>
       </div>
     </section>
   </div>
@@ -1589,6 +1584,7 @@ const figures = [
   { href: "https://solidswap.cash", src: "https://www.google.com/s2/favicons?domain=solidswap.cash&sz=128", caption: "SolidSwap DEX", detail: "DeFi & CashTokens", description: "BCH DEX for trading tokens and providing liquidity; in development.", categories: ["DeFi & CashTokens"] },
   { href: "https://pagoconbit.com/", src: "https://www.google.com/s2/favicons?domain=pagoconbit.com&sz=128", caption: "PagoConBit", detail: "Spend & Accept BCH", description: "Argentina-based BCH service for bills, gift cards, and digital goods.", categories: ["Spend & Accept BCH"] }
 ];
+
     const categories = [
       "Wallets & Security",
       "Explore & Track",
@@ -1599,11 +1595,14 @@ const figures = [
       "Build & Run BCH",
       "Learn & Connect"
     ];
+
     const accents = ["#4263ff", "#00a982", "#ff9f43", "#de5c9a", "#15a9c2", "#795de8"];
     const $ = (selector, root = document) => root.querySelector(selector);
 
     const RATE_CACHE_KEY = "nebbyville-bch-usd-rate";
-    const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+    const PRICE_REFRESH_INTERVAL_MS = 5_000;
+    const PRICE_MAX_BACKOFF_MS = 30_000;
+    const ADDRESS_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
     const SATS_PER_BCH = 100_000_000;
     const MAX_BCH = 21_000_000;
     const MINER_API = "https://solopool.eu/api/v1/bch/miners";
@@ -1619,6 +1618,8 @@ const figures = [
     let minerLoadId = 0;
     let volatilityOn = true;
     let priceRequestId = 0;
+    let priceRefreshTimer = null;
+    let priceFailureCount = 0;
 
     function setTheme(theme) {
       const value = theme === "dark" ? "dark" : "light";
@@ -1628,7 +1629,6 @@ const figures = [
       button.setAttribute("aria-label", `Switch to ${next} mode`);
       button.title = `Switch to ${next} mode`;
       $('meta[name="theme-color"]').content = value === "dark" ? "#101322" : "#f8faff";
-
       try { localStorage.setItem("nebbyville-theme", value); } catch {}
     }
 
@@ -1926,14 +1926,15 @@ const figures = [
       }
     });
 
-    async function fetchWithTimeout(url, timeoutMs = 12000) {
+    async function fetchWithTimeout(url, timeoutMs = 10000) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
       try {
         const response = await fetch(url, {
           signal: controller.signal,
           cache: "no-store",
-          headers: { Accept: "application/json,*/*" }
+          headers: { Accept: "application/json" }
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response;
@@ -1944,6 +1945,7 @@ const figures = [
 
     async function loadAddressCount() {
       if (addressLoadPromise) return addressLoadPromise;
+
       const countElement = $("#bchAddressCount");
       const statusElement = $("#bchAddressStatus");
       statusElement.textContent = "Refreshing live network data…";
@@ -1987,7 +1989,7 @@ const figures = [
       satsElement.textContent = `Ꞩ${Math.floor(satsPerDollar).toLocaleString("en-US")}`;
       priceElement.textContent = `BCH: $${currentUsdRate.toLocaleString("en-US", {
         minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+        maximumFractionDigits: 4
       })}`;
     }
 
@@ -2009,7 +2011,7 @@ const figures = [
         modeText.textContent = "Ready to hold";
         mode.classList.remove("spend");
         status.classList.remove("paused");
-        status.textContent = currentUsdRate === null ? "Updating" : "Price updates on";
+        status.textContent = "";
       } else {
         toggle.setAttribute("aria-label", "Resume price updates");
         toggle.title = "Resume price updates";
@@ -2021,20 +2023,6 @@ const figures = [
         status.classList.add("paused");
       }
     }
-
-    $("#anyhedgeToggle").addEventListener("click", () => {
-      volatilityOn = !volatilityOn;
-
-      if (!volatilityOn) {
-        // Invalidate any request already in progress so it cannot update after pausing.
-        priceRequestId++;
-        setVolatilityMode();
-        return;
-      }
-
-      setVolatilityMode();
-      loadBchUsdRate();
-    });
 
     function updateCalculator() {
       const priceText = $("#tokenPrice").value.trim();
@@ -2088,129 +2076,95 @@ const figures = [
       try {
         const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY) || "null");
         const rate = Number(cached?.rate);
-        if (Number.isFinite(rate) && rate > 0) {
-          return { rate, source: cached.source || "saved rate" };
-        }
+        if (Number.isFinite(rate) && rate > 0) return rate;
       } catch {}
       return null;
     }
 
-    function saveRate(rate, source) {
+    function saveRate(rate) {
       try {
         localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({
           rate,
-          source,
           savedAt: Date.now()
         }));
       } catch {}
     }
 
     /*
-      CoinGecko removed from this widget.
-      Try independent exchange endpoints; the first valid BCH/USD (or BCH/USDT)
-      response is used. USDT is treated as approximately USD for this estimate.
+      CoinGecko public BCH/USD endpoint.
+
+      The sats-per-dollar figure is derived from the live BCH/USD price:
+        100,000,000 sats per BCH ÷ USD price of one BCH.
+
+      Polling runs every five seconds while the page is visible. The displayed
+      number stays in place during requests; no "updating" text is shown.
     */
-    async function fetchBchUsdRate() {
-      const providers = [
-        {
-          name: "Coinbase",
-          url: "https://api.coinbase.com/v2/prices/BCH-USD/spot",
-          read: async response => Number((await response.json())?.data?.amount)
-        },
-        {
-          name: "Kraken",
-          url: "https://api.kraken.com/0/public/Ticker?pair=BCHUSD",
-          read: async response => {
-            const data = await response.json();
-            if (data.error?.length) throw new Error(data.error.join(", "));
-            const key = Object.keys(data.result || {}).find(name => name !== "last");
-            return Number(data.result?.[key]?.c?.[0]);
-          }
-        },
-        {
-          name: "Binance",
-          url: "https://api.binance.com/api/v3/ticker/price?symbol=BCHUSDT",
-          read: async response => Number((await response.json())?.price)
-        },
-        {
-          name: "Bitstamp",
-          url: "https://www.bitstamp.net/api/v2/ticker/bchusd/",
-          read: async response => Number((await response.json())?.last)
-        }
-      ];
+    async function fetchLiveBchUsdRate() {
+      const url = new URL("https://api.coingecko.com/api/v3/simple/price");
+      url.searchParams.set("ids", "bitcoin-cash");
+      url.searchParams.set("vs_currencies", "usd");
+      url.searchParams.set("include_last_updated_at", "true");
+      url.searchParams.set("_", String(Date.now()));
 
-      const errors = [];
+      const response = await fetchWithTimeout(url.toString(), 8000);
+      const data = await response.json();
+      const rate = Number(data?.["bitcoin-cash"]?.usd);
 
-      for (const provider of providers) {
-        try {
-          const response = await fetchWithTimeout(provider.url, 8000);
-          const rate = await provider.read(response);
-
-          if (!Number.isFinite(rate) || rate <= 0) {
-            throw new Error("Invalid price returned");
-          }
-
-          return { rate, source: provider.name };
-        } catch (error) {
-          errors.push(`${provider.name}: ${error.message}`);
-          console.warn(`${provider.name} BCH/USD request failed:`, error);
-        }
+      if (!Number.isFinite(rate) || rate <= 0) {
+        throw new Error("CoinGecko returned no valid BCH/USD price.");
       }
 
-      throw new Error(`No exchange provider returned a usable BCH price. ${errors.join("; ")}`);
+      return {
+        rate,
+        updatedAt: Number(data?.["bitcoin-cash"]?.last_updated_at) || null
+      };
     }
 
-    async function loadBchUsdRate() {
-      if (!volatilityOn) return;
-      if (rateLoadPromise) return rateLoadPromise;
+    function showRateStatus(message) {
+      $("#rateStatus").textContent = message;
+    }
 
-      const cached = readCachedRate();
-
-      if (cached && currentUsdRate === null) {
-        currentUsdRate = cached.rate;
-        updateCalculator();
-        updateSatsDisplay();
-        $("#rateStatus").textContent = `Showing saved ${cached.source} rate while refreshing.`;
-      }
+    async function refreshBchUsdRate() {
+      if (!volatilityOn || document.hidden || rateLoadPromise) return rateLoadPromise;
 
       const requestId = ++priceRequestId;
 
       rateLoadPromise = (async () => {
-        if (volatilityOn) {
-          $("#rateStatus").textContent = "Refreshing BCH/USD rate from exchanges…";
-          $("#satsStatus").textContent = "Updating";
-        }
-
         try {
-          const result = await fetchBchUsdRate();
-
-          // Ignore stale requests if the user paused while an exchange request was running.
-          if (!volatilityOn || requestId !== priceRequestId) return;
+          const result = await fetchLiveBchUsdRate();
+          if (requestId !== priceRequestId || !volatilityOn) return;
 
           currentUsdRate = result.rate;
-          saveRate(result.rate, result.source);
-          $("#rateStatus").textContent = `${result.source} · updated ${new Date().toLocaleTimeString()}`;
-          $("#satsStatus").textContent = `Live · ${result.source}`;
-        } catch (error) {
-          console.error("Could not load BCH/USD exchange rate:", error);
+          saveRate(result.rate);
+          priceFailureCount = 0;
 
-          if (!volatilityOn || requestId !== priceRequestId) return;
-
-          if (cached) {
-            currentUsdRate = cached.rate;
-            $("#rateStatus").textContent = `Live price unavailable · showing saved ${cached.source} rate.`;
-            $("#satsStatus").textContent = "Using saved price";
-          } else {
-            currentUsdRate = null;
-            $("#rateStatus").textContent = "Exchange prices unavailable; USD estimate is hidden.";
-            $("#satsStatus").textContent = "Could not load";
-          }
-        }
-
-        if (volatilityOn && requestId === priceRequestId) {
-          updateCalculator();
           updateSatsDisplay();
-          setVolatilityMode();
+          updateCalculator();
+
+          const updated = result.updatedAt
+            ? new Date(result.updatedAt * 1000).toLocaleTimeString()
+            : new Date().toLocaleTimeString();
+
+          showRateStatus(`Live BCH/USD price · updated ${updated}`);
+        } catch (error) {
+          if (requestId !== priceRequestId || !volatilityOn) return;
+
+          console.warn("Live BCH/USD refresh failed:", error);
+          priceFailureCount++;
+
+          if (currentUsdRate === null) {
+            const cachedRate = readCachedRate();
+            if (cachedRate) currentUsdRate = cachedRate;
+          }
+
+          updateSatsDisplay();
+          updateCalculator();
+
+          if (currentUsdRate !== null) {
+            showRateStatus("Live refresh unavailable; showing the last available price.");
+          } else {
+            showRateStatus("Could not connect to the live BCH price feed.");
+          }
         }
       })().finally(() => {
         rateLoadPromise = null;
@@ -2218,6 +2172,53 @@ const figures = [
 
       return rateLoadPromise;
     }
+
+    function scheduleNextPriceRefresh() {
+      clearTimeout(priceRefreshTimer);
+
+      if (!volatilityOn || document.hidden) return;
+
+      const delay = priceFailureCount > 0
+        ? Math.min(PRICE_REFRESH_INTERVAL_MS * (2 ** Math.min(priceFailureCount, 3)), PRICE_MAX_BACKOFF_MS)
+        : PRICE_REFRESH_INTERVAL_MS;
+
+      priceRefreshTimer = setTimeout(async () => {
+        await refreshBchUsdRate();
+        scheduleNextPriceRefresh();
+      }, delay);
+    }
+
+    $("#anyhedgeToggle").addEventListener("click", async () => {
+      volatilityOn = !volatilityOn;
+      setVolatilityMode();
+
+      if (!volatilityOn) {
+        clearTimeout(priceRefreshTimer);
+        priceRequestId++;
+        return;
+      }
+
+      priceFailureCount = 0;
+      await refreshBchUsdRate();
+      scheduleNextPriceRefresh();
+    });
+
+    document.addEventListener("visibilitychange", async () => {
+      if (document.hidden) {
+        clearTimeout(priceRefreshTimer);
+        return;
+      }
+
+      await refreshBchUsdRate();
+      scheduleNextPriceRefresh();
+    });
+
+    window.addEventListener("online", async () => {
+      priceFailureCount = 0;
+      await refreshBchUsdRate();
+      scheduleNextPriceRefresh();
+      loadAddressCount();
+    });
 
     function validateBchAmount(input) {
       const raw = input.value.trim();
@@ -2251,7 +2252,7 @@ const figures = [
     async function fetchMinerPage(params) {
       const url = new URL(MINER_API);
       Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, String(value)));
-      const response = await fetchWithTimeout(url, 12000);
+      const response = await fetchWithTimeout(url.toString(), 12000);
       return extractRecords(await response.json());
     }
 
@@ -2288,6 +2289,7 @@ const figures = [
         if (value < 0 || (value >> fromBits) !== 0) throw new Error("Invalid CashAddr data.");
         accumulator = ((accumulator << fromBits) | value) & maxAccumulator;
         bits += fromBits;
+
         while (bits >= toBits) {
           bits -= toBits;
           result.push((accumulator >> bits) & maxValue);
@@ -2299,6 +2301,7 @@ const figures = [
       } else if (bits >= fromBits || ((accumulator << (toBits - bits)) & maxValue) !== 0) {
         throw new Error("Invalid CashAddr padding.");
       }
+
       return result;
     }
 
@@ -2366,6 +2369,7 @@ const figures = [
       if (decoded.type !== 0 && decoded.type !== 1) {
         throw new Error("Only BCH P2PKH and P2SH addresses can be converted.");
       }
+
       const tokenVersion = ((decoded.type + 2) << 3) | decoded.sizeCode;
       return encodeCashAddr(CASHADDR_PREFIX, [tokenVersion, ...decoded.hash]);
     }
@@ -2423,15 +2427,24 @@ const figures = [
           for (let page = 2; page <= MINER_MAX_PAGES && addressMap.size < MINER_MAX_ADDRESSES; page++) {
             if (loadId !== minerLoadId) return;
             let records;
-            try { records = await fetchMinerPage(makeParams(page)); } catch { break; }
+
+            try {
+              records = await fetchMinerPage(makeParams(page));
+            } catch {
+              break;
+            }
+
             if (loadId !== minerLoadId || !records.length) break;
+
             const added = addPage(records);
             if (!added || records.length < MINER_PAGE_SIZE) break;
           }
+
           if (addressMap.size >= MINER_MAX_ADDRESSES) break;
         }
 
         if (loadId !== minerLoadId) return;
+
         const selected = shuffle([...addressMap.values()]).slice(0, target);
         const convertToTokens = $("#cashTokensAware").checked;
         const paymentRows = selected.map(address => {
@@ -2480,6 +2493,7 @@ const figures = [
     $("#minerCopy").addEventListener("click", async () => {
       const output = $("#minerOutput");
       const status = $("#minerStatus");
+
       try {
         await navigator.clipboard.writeText(output.value);
         status.textContent = "Payment list copied.";
@@ -2502,11 +2516,6 @@ const figures = [
       document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
     });
 
-    window.addEventListener("online", () => {
-      loadAddressCount();
-      if (volatilityOn) loadBchUsdRate();
-    });
-
     window.addEventListener("scroll", () => {
       $("#backTop").hidden = window.scrollY < 350;
     }, { passive: true });
@@ -2520,13 +2529,19 @@ const figures = [
     updateCalculator();
     updateSatsDisplay();
     setVolatilityMode();
-    loadAddressCount();
-    loadBchUsdRate();
 
-    setInterval(loadAddressCount, REFRESH_INTERVAL_MS);
-    setInterval(() => {
-      if (volatilityOn) loadBchUsdRate();
-    }, REFRESH_INTERVAL_MS);
+    const cachedRate = readCachedRate();
+    if (cachedRate) {
+      currentUsdRate = cachedRate;
+      updateSatsDisplay();
+      updateCalculator();
+      showRateStatus("Showing last saved price while connecting to the live feed.");
+    }
+
+    loadAddressCount();
+    refreshBchUsdRate().finally(scheduleNextPriceRefresh);
+
+    setInterval(loadAddressCount, ADDRESS_REFRESH_INTERVAL_MS);
   </script>
 </body>
 </html>
