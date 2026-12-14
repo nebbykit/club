@@ -172,31 +172,10 @@
 
     .toolkit-menu[hidden] { display: none; }
 
-    .toolkit-menu-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 1px 2px 12px;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font: 8px "DM Mono", monospace;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .toolkit-menu-heading strong {
-      color: var(--ink);
-      font: 700 12px "Manrope", sans-serif;
-      letter-spacing: -.02em;
-      text-transform: none;
-    }
-
     .toolkit-tools {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
-      padding: 11px 0;
     }
 
     .toolkit-item {
@@ -488,7 +467,6 @@
       line-height: 1.7;
     }
 
-    /* Drag, swipe, keyboard, click, and pointer-tilt enabled square 3D carousel. */
     .carousel {
       position: relative;
       z-index: 2;
@@ -588,26 +566,6 @@
       justify-content: center;
       gap: 12px;
       margin-top: 0;
-    }
-
-    .carousel-arrow {
-      display: grid;
-      width: 31px;
-      height: 31px;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 50%;
-      background: rgba(255,255,255,.1);
-      color: #fff;
-      font-size: 15px;
-      cursor: pointer;
-      transition: background .18s, transform .18s;
-      backdrop-filter: blur(6px);
-    }
-
-    .carousel-arrow:hover {
-      transform: scale(1.07);
-      background: rgba(255,255,255,.22);
     }
 
     .carousel-dots { display: flex; align-items: center; gap: 7px; }
@@ -1193,11 +1151,6 @@
           </button>
 
           <nav class="toolkit-menu" id="toolkitMenu" aria-label="BCH Toolkit" hidden>
-            <div class="toolkit-menu-heading">
-              <strong>BCH Toolkit</strong>
-              <span>QUICK TOOLS</span>
-            </div>
-
             <div class="toolkit-tools">
               <button class="toolkit-item" id="quickCalculator" type="button">
                 <span class="toolkit-item-icon" aria-hidden="true">◎</span>
@@ -1285,10 +1238,8 @@
           </div>
 
           <div class="carousel-controls">
-            <button class="carousel-arrow" id="carouselPrev" type="button" aria-label="Previous featured image">←</button>
             <div class="carousel-dots" id="carouselDots" aria-label="Choose featured image"></div>
             <span class="carousel-count" id="carouselCount" aria-live="polite"></span>
-            <button class="carousel-arrow" id="carouselNext" type="button" aria-label="Next featured image">→</button>
           </div>
         </div>
       </section>
@@ -1297,7 +1248,7 @@
         <div class="section-heading">
           <div>
             <p class="section-kicker">The directory</p>
-            <h2 id="directoryTitle">Explore the BCH ecosystem</h2>
+            <h2 id="directoryTitle">Explore the ecosystem</h2>
           </div>
           <p>Search for a project or narrow the list by category.</p>
         </div>
@@ -1417,7 +1368,6 @@
 
   <script>
     "use strict";
-
 const figures = [
   { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets & Security", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets & Security"] },
   { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets & Security", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets & Security"] },
@@ -1827,7 +1777,7 @@ const figures = [
       - Drag up/down to tilt the active card in 3D.
       - Click a side card to bring it to the front.
       - Use arrow keys while a card is focused.
-      - Arrow controls and dots are also clickable.
+      - Dots are clickable; there are no navigation arrow buttons.
     */
     const carousel = $("#heroCarousel");
     const carouselCards = [...carousel.querySelectorAll(".carousel-card")];
@@ -1923,16 +1873,6 @@ const figures = [
       startCarousel();
     }
 
-    $("#carouselPrev").addEventListener("click", () => {
-      moveCarousel(-1);
-      restartCarousel();
-    });
-
-    $("#carouselNext").addEventListener("click", () => {
-      moveCarousel(1);
-      restartCarousel();
-    });
-
     function resetPointerTilt(card) {
       if (!card) return;
       card.style.removeProperty("--drag-rotate-x");
@@ -1945,7 +1885,7 @@ const figures = [
 
     function updateDraggedCardVisual(card, deltaX, deltaY) {
       const active = card.classList.contains("is-center");
-      const baseX = active ? -50 : -50;
+      const baseX = -50;
       const baseY = -50;
 
       const rotateY = Math.max(-32, Math.min(32, deltaX * 0.16));
