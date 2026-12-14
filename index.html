@@ -34,6 +34,7 @@
       --blue-soft: #edf0ff;
       --mint: #1bc99a;
       --mint-soft: #e7fbf4;
+      --hero-ink: #fff;
       --shadow: 0 12px 34px rgba(42,68,150,.09);
       --shade: rgba(13,20,48,.65);
       --focus: #4263ff;
@@ -53,6 +54,7 @@
       --blue-soft: #292f4e;
       --mint: #69e9c0;
       --mint-soft: #1b3d38;
+      --hero-ink: #fff;
       --shadow: 0 12px 34px rgba(0,0,0,.22);
       --shade: rgba(3,5,16,.8);
       --focus: #aebaff;
@@ -73,9 +75,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body.dialog-open,
-    body.guru-popup-open { overflow: hidden; }
-
+    body.dialog-open { overflow: hidden; }
     button,input,textarea { font: inherit; }
     button { color: inherit; }
     a { color: inherit; }
@@ -180,7 +180,7 @@
       background:
         linear-gradient(116deg,rgba(29,38,128,.93),rgba(57,69,194,.79) 55%,rgba(62,169,187,.73)),
         url("https://i.postimg.cc/43J8Q0YC/nebby.png") center 44% / cover no-repeat;
-      color: #fff;
+      color: var(--hero-ink);
       box-shadow: 0 18px 45px rgba(43,61,166,.19);
       isolation: isolate;
     }
@@ -438,356 +438,6 @@
     .network-footer strong { color: #a6ffe0; font: 500 9px "DM Mono",monospace; }
     .network-footer span { text-align: right; }
 
-    .guru-section {
-      --guru-accent: #19bd91;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-top: 42px;
-      padding: clamp(20px,4vw,30px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background:
-        radial-gradient(ellipse at 80% 50%,color-mix(in srgb,var(--guru-accent) 12%,transparent),transparent 38%),
-        var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .guru-heading h2,
-    .guru-widget-heading h2 {
-      margin: 0;
-      font: 700 clamp(1.6rem,3.5vw,2.2rem)/1.1 "Manrope",sans-serif;
-      letter-spacing: -.065em;
-    }
-
-    .guru-kicker {
-      margin: 0 0 6px;
-      color: var(--blue);
-      font: 500 9px "DM Mono",monospace;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .guru-description {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.6;
-    }
-
-    .guru-actions,
-    .guru-widget-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .guru-reveal,
-    .guru-mint {
-      display: inline-flex;
-      min-height: 42px;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 0 16px;
-      border: 1px solid #19bd91;
-      border-radius: 10px;
-      background: #19bd91;
-      color: #073d35;
-      font-size: 11px;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 7px 20px rgba(25,189,145,.2);
-      transition: transform .2s,filter .2s,box-shadow .2s;
-    }
-
-    .guru-reveal:hover,
-    .guru-mint:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.07);
-      box-shadow: 0 10px 25px rgba(25,189,145,.28);
-    }
-
-    .guru-popup {
-      position: fixed;
-      inset: 0;
-      z-index: 900;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      visibility: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .25s ease,visibility .25s ease;
-    }
-
-    .guru-popup.is-open {
-      visibility: visible;
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .guru-popup-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(5,9,28,.76);
-      backdrop-filter: blur(9px);
-    }
-
-    .guru-widget {
-      position: relative;
-      z-index: 1;
-      width: min(820px,100%);
-      max-height: min(820px,94vh);
-      padding: clamp(16px,3vw,28px);
-      overflow: auto;
-      border: 1px solid color-mix(in srgb,#19bd91 35%,var(--line));
-      border-radius: 22px;
-      background:
-        radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 52%),
-        var(--surface);
-      box-shadow: 0 35px 110px rgba(0,0,0,.42);
-      transform: translateY(20px) scale(.95);
-      transition: transform .38s cubic-bezier(.2,.8,.2,1);
-    }
-
-    .guru-popup.is-open .guru-widget { transform: translateY(0) scale(1); }
-
-    .guru-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 20;
-      display: grid;
-      width: 36px;
-      height: 36px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    .guru-widget-heading { padding-right: 40px; }
-
-    .guru-carousel {
-      display: grid;
-      grid-template-columns: 44px minmax(0,1fr) 44px;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .guru-stage {
-      position: relative;
-      display: grid;
-      min-width: 0;
-      height: clamp(310px,49vw,470px);
-      place-items: center;
-      perspective: 1300px;
-      perspective-origin: 50% 44%;
-      touch-action: pan-y;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: grab;
-      isolation: isolate;
-    }
-
-    .guru-stage.is-dragging { cursor: grabbing; }
-
-    .guru-stage::before {
-      position: absolute;
-      z-index: -1;
-      width: min(70%,440px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle,rgba(45,211,177,.17),rgba(71,99,255,.09) 42%,transparent 70%);
-      filter: blur(18px);
-      content: "";
-      pointer-events: none;
-      animation: guru-aura 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes guru-aura {
-      from { transform: scale(.88); opacity: .55; }
-      to { transform: scale(1.12); opacity: 1; }
-    }
-
-    .guru-card {
-      --card-rotate-x: 0deg;
-      --card-rotate-y: 0deg;
-      --gloss-x: 50%;
-      --gloss-y: 50%;
-      position: absolute;
-      width: clamp(180px,30vw,300px);
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.76);
-      border-radius: 20px;
-      background: var(--surface-alt);
-      box-shadow:
-        0 24px 58px rgba(0,0,0,.32),
-        0 0 0 1px rgba(25,189,145,.12);
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      transition:
-        transform .56s cubic-bezier(.2,.8,.18,1),
-        opacity .45s ease,
-        filter .45s ease,
-        box-shadow .35s ease;
-      will-change: transform;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .guru-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-      transform: translateZ(1px);
-    }
-
-    .guru-card::before {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border-radius: inherit;
-      background:
-        linear-gradient(135deg,rgba(255,255,255,.38),transparent 22%,transparent 76%,rgba(4,17,40,.22)),
-        linear-gradient(0deg,rgba(5,16,34,.13),transparent 24%);
-      content: "";
-      pointer-events: none;
-      transform: translateZ(2px);
-    }
-
-    /*
-      The gloss element now matches the card exactly. Its gradient is much
-      wider than the highlight, but the element itself is never oversized,
-      so the bright band doesn't expose a rectangular clipping edge.
-    */
-    .guru-gloss {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      overflow: hidden;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: .52;
-      background:
-        radial-gradient(
-          ellipse 42% 72% at var(--gloss-x) var(--gloss-y),
-          rgba(255,255,255,.34) 0%,
-          rgba(255,255,255,.17) 18%,
-          rgba(255,255,255,.055) 42%,
-          transparent 72%
-        );
-      transition: opacity .3s ease;
-      transform: translateZ(15px);
-      mix-blend-mode: screen;
-    }
-
-    .guru-card.is-active .guru-gloss {
-      background:
-        linear-gradient(
-          112deg,
-          transparent 27%,
-          rgba(255,255,255,.015) 36%,
-          rgba(255,255,255,.13) 42%,
-          rgba(255,255,255,.48) 48%,
-          rgba(255,255,255,.17) 53%,
-          rgba(255,255,255,.025) 60%,
-          transparent 69%
-        ),
-        radial-gradient(
-          ellipse 45% 75% at var(--gloss-x) var(--gloss-y),
-          rgba(255,255,255,.22) 0%,
-          rgba(255,255,255,.1) 30%,
-          transparent 73%
-        );
-      background-size: 220% 220%,100% 100%;
-      background-position:
-        var(--gloss-x) var(--gloss-y),
-        var(--gloss-x) var(--gloss-y);
-    }
-
-    .guru-card.is-active {
-      box-shadow:
-        0 34px 90px rgba(0,0,0,.42),
-        0 0 0 1px rgba(25,189,145,.6),
-        0 0 45px rgba(25,189,145,.22),
-        inset 0 0 28px rgba(255,255,255,.14);
-    }
-
-    .guru-card.is-active:hover {
-      filter: brightness(1.08) saturate(1.1);
-      box-shadow:
-        0 42px 100px rgba(0,0,0,.48),
-        0 0 0 1px rgba(90,255,213,.86),
-        0 0 60px rgba(25,189,145,.35),
-        inset 0 0 35px rgba(255,255,255,.2);
-    }
-
-    .guru-card.is-active:hover .guru-gloss { opacity: .78; }
-
-    .guru-nav {
-      position: relative;
-      z-index: 5;
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: var(--surface);
-      color: var(--ink);
-      font: 400 27px/1 "DM Sans",sans-serif;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform .18s,border-color .18s,color .18s;
-    }
-
-    .guru-nav:hover {
-      transform: scale(1.08);
-      border-color: var(--mint);
-      color: #00a982;
-    }
-
-    .guru-controls {
-      display: flex;
-      min-height: 27px;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .guru-dots { display: flex; align-items: center; justify-content: center; gap: 7px; }
-
-    .guru-dot {
-      width: 7px;
-      height: 7px;
-      padding: 0;
-      border: 0;
-      border-radius: 99px;
-      background: var(--muted);
-      opacity: .35;
-      cursor: pointer;
-      transition: width .25s,opacity .25s,background .25s;
-    }
-
-    .guru-dot[aria-current="true"] {
-      width: 22px;
-      background: #19bd91;
-      opacity: 1;
-    }
-
-    .guru-hint { margin: 0; color: var(--muted); font: 8px "DM Mono",monospace; }
-
     .directory { margin-top: 42px; scroll-margin-top: 20px; }
 
     .section-heading {
@@ -849,7 +499,12 @@
     }
 
     #search::placeholder { color: var(--muted); }
-    #search:focus { border-color: var(--blue); outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb,var(--blue) 14%,transparent); }
+
+    #search:focus {
+      border-color: var(--blue);
+      outline: 0;
+      box-shadow: 0 0 0 3px color-mix(in srgb,var(--blue) 14%,transparent);
+    }
 
     .result-count {
       display: inline-flex;
@@ -883,7 +538,13 @@
     }
 
     .filter:hover { background: var(--surface-alt); color: var(--ink); }
-    .filter[aria-pressed="true"] { border-color: color-mix(in srgb,var(--blue) 25%,var(--line)); background: var(--blue-soft); color: var(--blue); }
+
+    .filter[aria-pressed="true"] {
+      border-color: color-mix(in srgb,var(--blue) 25%,var(--line));
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
     .filter-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .72; }
 
     #figures { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 20px; }
@@ -948,12 +609,47 @@
     .project-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .project-main { position: relative; z-index: 1; min-width: 0; flex: 1; overflow-wrap: anywhere; }
     .project-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
-    .project-name { min-width: 0; margin: 0; overflow-wrap: anywhere; font: 700 11px "Manrope",sans-serif; letter-spacing: -.02em; white-space: normal; }
-    .project-link { position: relative; z-index: 2; flex: 0 0 auto; color: var(--muted); font-size: 12px; text-decoration: none; }
+
+    .project-name {
+      min-width: 0;
+      margin: 0;
+      overflow-wrap: anywhere;
+      font: 700 11px "Manrope",sans-serif;
+      letter-spacing: -.02em;
+      white-space: normal;
+    }
+
+    .project-link {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
     .project-link:hover { color: var(--blue); }
-    .project-description { display: block; margin: 4px 0 8px; overflow-wrap: anywhere; color: var(--muted); font-size: 9px; line-height: 1.45; }
+
+    .project-description {
+      display: block;
+      margin: 4px 0 8px;
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.45;
+    }
+
     .project-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .tag { padding: 3px 5px; border-radius: 4px; background: var(--surface-alt); color: var(--muted); font: 8px "DM Mono",monospace; overflow-wrap: anywhere; }
+
+    .tag {
+      padding: 3px 5px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font: 8px "DM Mono",monospace;
+      overflow-wrap: anywhere;
+    }
+
     .tag.activetoken { background: var(--mint-soft); color: color-mix(in srgb,var(--mint) 75%,var(--ink)); }
 
     .empty-state {
@@ -1293,22 +989,6 @@
       .lower-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
       .tool-card { padding: 14px; }
       .footer { align-items: flex-start; flex-direction: column; gap: 7px; }
-
-      .guru-section {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-top: 32px;
-        padding: 19px 14px;
-      }
-
-      .guru-actions { width: 100%; flex-wrap: wrap; }
-      .guru-actions > * { flex: 1; }
-      .guru-widget-heading { align-items: flex-start; flex-direction: column; padding-right: 40px; }
-      .guru-carousel { grid-template-columns: 34px minmax(0,1fr) 34px; gap: 2px; }
-      .guru-stage { height: 310px; perspective: 950px; }
-      .guru-card { width: clamp(155px,58vw,230px); border-radius: 16px; }
-      .guru-nav { width: 32px; height: 38px; font-size: 23px; }
-      .guru-controls { flex-direction: column; gap: 7px; }
     }
 
     @media (max-width:390px) {
@@ -1326,15 +1006,13 @@
       .anyhedge-toggle img { width: 19px; height: 19px; }
     }
 
-    @media (prefers-reduced-motion:reduce) {
+    @media (prefers-reduced-motion: reduce) {
       *,*::before,*::after {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
-
-      .guru-stage::before { animation: none !important; }
     }
   </style>
 </head>
@@ -1426,22 +1104,6 @@
         </aside>
       </section>
 
-      <section class="guru-section" aria-labelledby="guruTitle">
-        <div class="guru-heading">
-          <p class="guru-kicker">Bitcoin Cash collectibles</p>
-          <h2 id="guruTitle">Meet the Gurus</h2>
-          <p class="guru-description">Open the collection to explore the glossy 3D Guru cards.</p>
-        </div>
-        <div class="guru-actions">
-          <button class="guru-reveal" id="guruReveal" type="button" aria-haspopup="dialog" aria-expanded="false">
-            Meet the Gurus <span aria-hidden="true">✦</span>
-          </button>
-          <a class="guru-mint" href="https://nfts.bch.guru/purchase" target="_blank" rel="noopener noreferrer">
-            Mint a Guru <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-
       <section class="directory" id="directory" aria-labelledby="directoryTitle">
         <div class="section-heading">
           <div><p class="section-kicker">Explore</p><h2 id="directoryTitle">What are you looking for?</h2></div>
@@ -1480,58 +1142,6 @@
       <span>Nebbyville · A community guide to Bitcoin Cash</span>
       <a href="https://x.com/nebbyville" target="_blank" rel="noopener noreferrer">Follow on X ↗</a>
     </footer>
-  </div>
-
-  <div class="guru-popup" id="guruPopup" aria-hidden="true">
-    <div class="guru-popup-backdrop" data-guru-close></div>
-
-    <section class="guru-widget" role="dialog" aria-modal="true" aria-labelledby="guruPopupTitle" tabindex="-1">
-      <button class="guru-close" type="button" aria-label="Close Guru collection" data-guru-close>×</button>
-
-      <div class="guru-widget-heading">
-        <div>
-          <p class="guru-kicker">Bitcoin Cash collectibles</p>
-          <h2 id="guruPopupTitle">Meet the Gurus</h2>
-        </div>
-        <a class="guru-mint" href="https://nfts.bch.guru/purchase" target="_blank" rel="noopener noreferrer">
-          Mint a Guru <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-
-      <div class="guru-carousel">
-        <button class="guru-nav guru-prev" type="button" aria-label="Previous Guru">‹</button>
-
-        <div class="guru-stage" id="guruStage" tabindex="0" aria-label="Interactive Guru cards. Use arrow keys, pointer movement, or drag to browse.">
-          <article class="guru-card" aria-label="Guru collectible" aria-hidden="true">
-            <img src="https://i.postimg.cc/8PmJm0tH/guru5.webp" alt="Guru collectible" loading="lazy">
-            <span class="guru-gloss" aria-hidden="true"></span>
-          </article>
-          <article class="guru-card" aria-label="Guru collectible" aria-hidden="true">
-            <img src="https://i.postimg.cc/YqzGzsbP/guru12.webp" alt="Guru collectible" loading="lazy">
-            <span class="guru-gloss" aria-hidden="true"></span>
-          </article>
-          <article class="guru-card" aria-label="Guru collectible" aria-hidden="true">
-            <img src="https://i.postimg.cc/vHtgtN3W/guru1.webp" alt="Guru collectible" loading="lazy">
-            <span class="guru-gloss" aria-hidden="true"></span>
-          </article>
-          <article class="guru-card" aria-label="Guru collectible" aria-hidden="true">
-            <img src="https://i.postimg.cc/RVL6LDXG/guru7.webp" alt="Guru collectible" loading="lazy">
-            <span class="guru-gloss" aria-hidden="true"></span>
-          </article>
-          <article class="guru-card" aria-label="Guru collectible" aria-hidden="true">
-            <img src="https://i.postimg.cc/ZKxBxMVD/guru9.webp" alt="Guru collectible" loading="lazy">
-            <span class="guru-gloss" aria-hidden="true"></span>
-          </article>
-        </div>
-
-        <button class="guru-nav guru-next" type="button" aria-label="Next Guru">›</button>
-      </div>
-
-      <div class="guru-controls">
-        <div class="guru-dots" id="guruDots" aria-label="Choose a Guru card"></div>
-        <p class="guru-hint">Move your pointer, drag, swipe, or use the arrows</p>
-      </div>
-    </section>
   </div>
 
   <div class="overlay" id="consensusOverlay" aria-hidden="true">
@@ -1990,8 +1600,8 @@ const figures = [
     const $ = (selector, root = document) => root.querySelector(selector);
 
     const RATE_CACHE_KEY = "nebbyville-bch-usd-rate";
-    const PRICE_REFRESH_INTERVAL_MS = 5000;
-    const PRICE_MAX_BACKOFF_MS = 30000;
+    const PRICE_REFRESH_INTERVAL_MS = 5_000;
+    const PRICE_MAX_BACKOFF_MS = 30_000;
     const ADDRESS_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
     const SATS_PER_BCH = 100_000_000;
     const MAX_BCH = 21_000_000;
@@ -2017,7 +1627,7 @@ const figures = [
       const next = value === "dark" ? "light" : "dark";
       const button = $("#themeToggle");
       button.setAttribute("aria-label", `Switch to ${next} mode`);
-      button.title = "Switch theme";
+      button.title = `Switch to ${next} mode`;
       $('meta[name="theme-color"]').content = value === "dark" ? "#101322" : "#f8faff";
       try { localStorage.setItem("nebbyville-theme", value); } catch {}
     }
@@ -2150,7 +1760,7 @@ const figures = [
         const titleRow = document.createElement("div");
         titleRow.className = "project-title-row";
 
-        const title = document.createElement("h3");
+        const title = document.createElement("h4");
         title.className = "project-name";
         title.textContent = normalizeText(item.caption) || "Untitled project";
         titleRow.append(title);
@@ -2303,7 +1913,6 @@ const figures = [
         const focusable = [...overlay.querySelectorAll('a[href],button,input,textarea,[tabindex="0"]')]
           .filter(element => !element.hidden && !element.disabled);
         if (!focusable.length) return;
-
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
 
@@ -2474,10 +2083,22 @@ const figures = [
 
     function saveRate(rate) {
       try {
-        localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({ rate, savedAt: Date.now() }));
+        localStorage.setItem(RATE_CACHE_KEY, JSON.stringify({
+          rate,
+          savedAt: Date.now()
+        }));
       } catch {}
     }
 
+    /*
+      CoinGecko public BCH/USD endpoint.
+
+      The sats-per-dollar figure is derived from the live BCH/USD price:
+        100,000,000 sats per BCH ÷ USD price of one BCH.
+
+      Polling runs every five seconds while the page is visible. The displayed
+      number stays in place during requests; no "updating" text is shown.
+    */
     async function fetchLiveBchUsdRate() {
       const url = new URL("https://api.coingecko.com/api/v3/simple/price");
       url.searchParams.set("ids", "bitcoin-cash");
@@ -2516,6 +2137,7 @@ const figures = [
           currentUsdRate = result.rate;
           saveRate(result.rate);
           priceFailureCount = 0;
+
           updateSatsDisplay();
           updateCalculator();
 
@@ -2538,9 +2160,11 @@ const figures = [
           updateSatsDisplay();
           updateCalculator();
 
-          showRateStatus(currentUsdRate !== null
-            ? "Live refresh unavailable; showing the last available price."
-            : "Could not connect to the live BCH price feed.");
+          if (currentUsdRate !== null) {
+            showRateStatus("Live refresh unavailable; showing the last available price.");
+          } else {
+            showRateStatus("Could not connect to the live BCH price feed.");
+          }
         }
       })().finally(() => {
         rateLoadPromise = null;
@@ -2551,6 +2175,7 @@ const figures = [
 
     function scheduleNextPriceRefresh() {
       clearTimeout(priceRefreshTimer);
+
       if (!volatilityOn || document.hidden) return;
 
       const delay = priceFailureCount > 0
@@ -2810,6 +2435,7 @@ const figures = [
             }
 
             if (loadId !== minerLoadId || !records.length) break;
+
             const added = addPage(records);
             if (!added || records.length < MINER_PAGE_SIZE) break;
           }
@@ -2890,356 +2516,13 @@ const figures = [
       document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
     });
 
-    (() => {
-      const popup = $("#guruPopup");
-      const widget = $(".guru-widget", popup);
-      const openButton = $("#guruReveal");
-      const closeButtons = popup.querySelectorAll("[data-guru-close]");
-      const stage = $("#guruStage");
-      const cards = [...stage.querySelectorAll(".guru-card")];
-      const dotsContainer = $("#guruDots");
-      const previousButton = $(".guru-prev", popup);
-      const nextButton = $(".guru-next", popup);
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-      let activeIndex = 0;
-      let pointerDown = false;
-      let dragged = false;
-      let startX = 0;
-      let startY = 0;
-      let dragX = 0;
-      let dragY = 0;
-      let currentPointerX = 0;
-      let currentPointerY = 0;
-      let animationFrame = 0;
-      let lastMoveTime = 0;
-      let autoRotateTimer = null;
-      let previousFocus = null;
-
-      const wrapIndex = index => (index + cards.length) % cards.length;
-      const isOpen = () => popup.classList.contains("is-open");
-
-      const dots = cards.map((_, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "guru-dot";
-        dot.setAttribute("aria-label", `Show Guru card ${index + 1}`);
-        dot.addEventListener("click", () => {
-          showCard(index, "direct");
-          restartAutoRotate();
-        });
-        dotsContainer.append(dot);
-        return dot;
-      });
-
-      function setCardPose(card, x, y, z, rotateY, scale, rotateX = 0, tiltY = 0) {
-        card.style.setProperty("--card-rotate-x", `${rotateX}deg`);
-        card.style.setProperty("--card-rotate-y", `${tiltY}deg`);
-        card.style.transform =
-          `translate3d(${x}px,${y}px,${z}px) rotateX(${rotateX}deg) rotateY(${rotateY + tiltY}deg) scale(${scale})`;
-      }
-
-      function showCard(index, direction = "direct") {
-        activeIndex = wrapIndex(index);
-
-        cards.forEach((card, cardIndex) => {
-          let offset = cardIndex - activeIndex;
-
-          if (offset > cards.length / 2) offset -= cards.length;
-          if (offset < -cards.length / 2) offset += cards.length;
-
-          const distance = Math.abs(offset);
-          const mobile = window.matchMedia("(max-width: 650px)").matches;
-          const spread = mobile ? 82 : 112;
-          const x = offset * spread;
-          const y = distance === 0 ? 0 : distance * 13;
-          const z = distance === 0 ? 75 : -distance * 125;
-          const rotateY = offset * -31;
-          const rotateX = distance ? offset * 3 : 0;
-          const scale = distance === 0 ? 1 : Math.max(.62, 1 - distance * .13);
-          const visible = distance <= 2;
-
-          card.style.zIndex = String(20 - distance);
-          card.style.opacity = visible ? (distance === 2 ? ".56" : "1") : "0";
-          card.style.visibility = visible ? "visible" : "hidden";
-          card.style.pointerEvents = distance === 0 ? "auto" : "none";
-          card.classList.toggle("is-active", distance === 0);
-          card.setAttribute("aria-hidden", String(!isOpen() || distance !== 0));
-
-          if (direction === "next" && distance === 1 && offset < 0) {
-            setCardPose(card, x - 28, y, z - 35, rotateY - 12, scale * .95, rotateX, 0);
-            requestAnimationFrame(() => {
-              if (card.isConnected) setCardPose(card, x, y, z, rotateY, scale, rotateX, 0);
-            });
-          } else if (direction === "previous" && distance === 1 && offset > 0) {
-            setCardPose(card, x + 28, y, z - 35, rotateY + 12, scale * .95, rotateX, 0);
-            requestAnimationFrame(() => {
-              if (card.isConnected) setCardPose(card, x, y, z, rotateY, scale, rotateX, 0);
-            });
-          } else {
-            setCardPose(card, x, y, z, rotateY, scale, rotateX, 0);
-          }
-        });
-
-        dots.forEach((dot, dotIndex) => {
-          dot.setAttribute("aria-current", String(dotIndex === activeIndex));
-        });
-      }
-
-      function next() { showCard(activeIndex + 1, "next"); }
-      function previous() { showCard(activeIndex - 1, "previous"); }
-
-      function stopAutoRotate() {
-        clearInterval(autoRotateTimer);
-        autoRotateTimer = null;
-      }
-
-      function startAutoRotate() {
-        stopAutoRotate();
-        if (isOpen() && !reducedMotion.matches) {
-          autoRotateTimer = setInterval(next, 5200);
-        }
-      }
-
-      function restartAutoRotate() { startAutoRotate(); }
-
-      function clearCardTracking() {
-        cards.forEach(card => {
-          card.style.setProperty("--gloss-x", "50%");
-          card.style.setProperty("--gloss-y", "50%");
-        });
-      }
-
-      function openPopup() {
-        previousFocus = document.activeElement;
-        popup.classList.add("is-open");
-        popup.setAttribute("aria-hidden", "false");
-        openButton.setAttribute("aria-expanded", "true");
-        document.body.classList.add("guru-popup-open");
-        showCard(activeIndex);
-        startAutoRotate();
-        window.setTimeout(() => widget.focus(), 50);
-      }
-
-      function closePopup() {
-        stopAutoRotate();
-        popup.classList.remove("is-open");
-        popup.setAttribute("aria-hidden", "true");
-        openButton.setAttribute("aria-expanded", "false");
-        document.body.classList.remove("guru-popup-open");
-        cards.forEach(card => card.setAttribute("aria-hidden", "true"));
-        clearCardTracking();
-        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
-      }
-
-      openButton.addEventListener("click", openPopup);
-      closeButtons.forEach(button => button.addEventListener("click", closePopup));
-
-      previousButton.addEventListener("click", () => {
-        previous();
-        restartAutoRotate();
-      });
-
-      nextButton.addEventListener("click", () => {
-        next();
-        restartAutoRotate();
-      });
-
-      stage.addEventListener("keydown", event => {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          previous();
-          restartAutoRotate();
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          next();
-          restartAutoRotate();
-        }
-      });
-
-      stage.addEventListener("pointerdown", event => {
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-
-        pointerDown = true;
-        dragged = false;
-        startX = currentPointerX = event.clientX;
-        startY = currentPointerY = event.clientY;
-        dragX = 0;
-        dragY = 0;
-        lastMoveTime = performance.now();
-        stopAutoRotate();
-        stage.classList.add("is-dragging");
-
-        try { stage.setPointerCapture(event.pointerId); } catch {}
-      });
-
-      stage.addEventListener("pointermove", event => {
-        const now = performance.now();
-        if (!pointerDown && now - lastMoveTime < 12) return;
-        lastMoveTime = now;
-
-        currentPointerX = event.clientX;
-        currentPointerY = event.clientY;
-
-        if (pointerDown) {
-          dragX = currentPointerX - startX;
-          dragY = currentPointerY - startY;
-
-          if (Math.abs(dragX) > 5 || Math.abs(dragY) > 5) dragged = true;
-          if (dragged) event.preventDefault();
-        }
-
-        if (animationFrame) return;
-
-        animationFrame = requestAnimationFrame(() => {
-          animationFrame = 0;
-          updatePointerPose();
-        });
-      });
-
-      function updatePointerPose() {
-        if (!isOpen()) return;
-
-        const card = cards[activeIndex];
-        if (!card) return;
-
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-
-        const pointX = pointerDown ? currentPointerX : currentPointerX || rect.left + rect.width / 2;
-        const pointY = pointerDown ? currentPointerY : currentPointerY || rect.top + rect.height / 2;
-        const x = Math.max(0, Math.min(1, (pointX - rect.left) / rect.width));
-        const y = Math.max(0, Math.min(1, (pointY - rect.top) / rect.height));
-
-        const tiltStrength = pointerDown ? 28 : 25;
-        const rotateY = (x - .5) * tiltStrength;
-        const rotateX = (.5 - y) * tiltStrength;
-        const baseDragY = pointerDown ? Math.max(-15, Math.min(15, dragY * .12)) : 0;
-        const dragTranslation = pointerDown ? Math.max(-58, Math.min(58, dragX * .24)) : 0;
-
-        card.style.setProperty("--gloss-x", `${x * 100}%`);
-        card.style.setProperty("--gloss-y", `${y * 100}%`);
-
-        setCardPose(
-          card,
-          dragTranslation,
-          baseDragY,
-          pointerDown ? 105 : 90,
-          0,
-          pointerDown ? 1.045 : 1.025,
-          rotateX,
-          rotateY
-        );
-      }
-
-      stage.addEventListener("pointerup", event => {
-        if (!pointerDown) return;
-
-        const distanceX = event.clientX - startX;
-        const distanceY = event.clientY - startY;
-        const velocity = distanceX / Math.max(1, performance.now() - lastMoveTime);
-
-        pointerDown = false;
-        stage.classList.remove("is-dragging");
-
-        if (Math.abs(distanceX) > 36 && Math.abs(distanceX) > Math.abs(distanceY) * .85) {
-          const repeats = Math.abs(distanceX) > 210 || Math.abs(velocity) > .75 ? 2 : 1;
-
-          for (let i = 0; i < repeats; i++) {
-            if (distanceX < 0) next();
-            else previous();
-          }
-        } else if (dragged) {
-          showCard(activeIndex);
-        }
-
-        pointerDown = false;
-        dragged = false;
-        dragX = 0;
-        dragY = 0;
-
-        window.setTimeout(() => {
-          currentPointerX = 0;
-          currentPointerY = 0;
-          showCard(activeIndex);
-          clearCardTracking();
-        }, 80);
-
-        restartAutoRotate();
-      });
-
-      stage.addEventListener("pointercancel", () => {
-        pointerDown = false;
-        dragged = false;
-        dragX = 0;
-        dragY = 0;
-        stage.classList.remove("is-dragging");
-        showCard(activeIndex);
-        clearCardTracking();
-        restartAutoRotate();
-      });
-
-      stage.addEventListener("pointerleave", () => {
-        if (pointerDown) return;
-        currentPointerX = 0;
-        currentPointerY = 0;
-        showCard(activeIndex);
-        clearCardTracking();
-      });
-
-      stage.addEventListener("mouseenter", stopAutoRotate);
-      stage.addEventListener("mouseleave", () => {
-        if (!pointerDown) startAutoRotate();
-      });
-
-      stage.addEventListener("focusin", stopAutoRotate);
-      stage.addEventListener("focusout", startAutoRotate);
-
-      window.addEventListener("resize", () => {
-        if (isOpen() && !pointerDown) showCard(activeIndex);
-      });
-
-      document.addEventListener("keydown", event => {
-        if (!isOpen()) return;
-
-        if (event.key === "Escape") {
-          closePopup();
-          return;
-        }
-
-        if (event.key === "Tab") {
-          const focusable = [...widget.querySelectorAll('a[href],button,[tabindex="0"]')]
-            .filter(element => !element.disabled && element.offsetParent !== null);
-
-          if (!focusable.length) return;
-
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-
-          if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-      });
-
-      if (reducedMotion.addEventListener) {
-        reducedMotion.addEventListener("change", startAutoRotate);
-      }
-
-      showCard(0);
-    })();
+    window.addEventListener("scroll", () => {
+      $("#backTop").hidden = window.scrollY < 350;
+    }, { passive: true });
 
     $("#backTop").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
-    window.addEventListener("scroll", () => {
-      $("#backTop").hidden = window.scrollY < 350;
-    }, { passive: true });
 
     buildFilters();
     renderCards(shuffle(figures));
@@ -3257,6 +2540,7 @@ const figures = [
 
     loadAddressCount();
     refreshBchUsdRate().finally(scheduleNextPriceRefresh);
+
     setInterval(loadAddressCount, ADDRESS_REFRESH_INTERVAL_MS);
   </script>
 </body>
