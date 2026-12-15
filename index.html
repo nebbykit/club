@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fb">
   <meta name="description" content="Explore Bitcoin Cash wallets, apps, merchants, tools, and community projects.">
-  <title>Nebbyville — Bitcoin Cash directory</title>
+  <title>Nebbykit — BCH Field Guide</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 
   <script>
     try {
-      const savedTheme = localStorage.getItem("nebbyville-theme");
+      const savedTheme = localStorage.getItem("nebbykit-theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         document.documentElement.dataset.theme = savedTheme;
       }
@@ -1421,9 +1421,9 @@
 <body>
   <div class="shell">
     <header class="header">
-      <a class="brand" href="#" aria-label="Nebbyville home">
+      <a class="brand" href="#" aria-label="Nebbykit home">
         <img src="https://i.postimg.cc/G3T4sHM8/Nebby.webp" alt="" width="34" height="34" fetchpriority="high">
-        <span>Nebbyville</span>
+        <span>Nebbykit</span>
       </a>
 
       <div class="header-actions">
@@ -1552,8 +1552,8 @@
     </main>
 
     <footer class="footer">
-      <span>Nebbyville · A community guide to Bitcoin Cash</span>
-      <a href="https://x.com/nebbyville" target="_blank" rel="noopener noreferrer">Follow on X ↗</a>
+      <span>Nebbykit · BCH Field Guide</span>
+      <a href="https://x.com/nebbykit" target="_blank" rel="noopener noreferrer">Follow on X ↗</a>
     </footer>
   </div>
 
@@ -1895,7 +1895,7 @@ const figures = [
   { href: "https://bchpump.cash/pump", src: "https://www.google.com/s2/favicons?domain=bchpump.cash&sz=128", caption: "BCH Pump", detail: "DeFi & CashTokens", description: "Launch tokens permissionlessly on BCH.", categories: ["DeFi & CashTokens"] },
   { href: "https://stickers.cash/", src: "https://www.google.com/s2/favicons?domain=stickers.cash&sz=128", caption: "Stickers.cash", detail: "DeFi & CashTokens", description: "Create and trade BCH sticker NFTs.", categories: ["DeFi & CashTokens"] },
 
-  { href: "https://nebbyville.github.io/club/", src: "https://i.postimg.cc/G3T4sHM8/Nebby.webp", caption: "Nebbyville", detail: "Learn & Connect", description: "A community guide to Bitcoin Cash.", categories: ["Learn & Connect"] },
+  { href: "https://nebbykit.github.io/club/", src: "https://i.postimg.cc/G3T4sHM8/Nebby.webp", caption: "Nebbykit", detail: "Learn & Connect", description: "BCH Field Guide", categories: ["Learn & Connect"] },
   { href: "https://bitcoincash.org", src: "https://www.google.com/s2/favicons?domain=bitcoincash.org&sz=128", caption: "BitcoinCash.org", detail: "Learn & Connect", description: "BCH guides, specifications, and getting-started resources.", categories: ["Learn & Connect"] },
   { href: "https://cashtokens.org/", src: "https://www.google.com/s2/favicons?domain=cashtokens.org&sz=128", caption: "CashTokens.org", detail: "DeFi & CashTokens", description: "Official guide to the BCH CashTokens protocol.", categories: ["DeFi & CashTokens"] },
   { href: "https://discover.cash/", src: "https://www.google.com/s2/favicons?domain=discover.cash&sz=128", caption: "Discover.cash", detail: "Learn & Connect", description: "Explore apps, services, and tools built on BCH.", categories: ["Learn & Connect"] },
@@ -2012,7 +2012,7 @@ const figures = [
     const accents = ["#4263ff", "#00a982", "#ff9f43", "#de5c9a", "#15a9c2", "#795de8"];
     const $ = (selector, root = document) => root.querySelector(selector);
 
-    const RATE_CACHE_KEY = "nebbyville-bch-usd-rate";
+    const RATE_CACHE_KEY = "nebbykit-bch-usd-rate";
     const PRICE_REFRESH_INTERVAL_MS = 30_000;
     const PRICE_MAX_BACKOFF_MS = 120_000;
     const ADDRESS_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
@@ -2046,7 +2046,7 @@ const figures = [
       button.title = `Switch theme to ${next}`;
       $('meta[name="theme-color"]').content = value === "dark" ? "#101322" : "#f7f8fb";
 
-      try { localStorage.setItem("nebbyville-theme", value); } catch {}
+      try { localStorage.setItem("nebbykit-theme", value); } catch {}
     }
 
     $("#themeToggle").addEventListener("click", () => {
