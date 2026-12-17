@@ -572,10 +572,19 @@
       background: rgba(255,255,255,.12);
       box-shadow: 0 18px 38px rgba(5,15,60,.28);
       transform-style: preserve-3d;
-      transition: transform .68s cubic-bezier(.2,.75,.15,1), opacity .68s, filter .68s, box-shadow .68s;
+      transition: none;
       cursor: grab;
       -webkit-tap-highlight-color: transparent;
       will-change: transform;
+    }
+
+    /* Enable 3D transitions only after the initial positions are rendered. */
+    .carousel.is-ready .carousel-card {
+      transition:
+        transform .68s cubic-bezier(.2,.75,.15,1),
+        opacity .68s,
+        filter .68s,
+        box-shadow .68s;
     }
 
     .carousel-card:active { cursor: grabbing; }
@@ -1649,6 +1658,7 @@
 
   <script>
     "use strict";
+
 const figures = [
   { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets & Security", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets & Security"] },
   { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets & Security", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets & Security"] },
@@ -2119,6 +2129,9 @@ const figures = [
 
       carouselCount.textContent =
         `${String(carouselIndex + 1).padStart(2, "0")} / ${String(carouselCards.length).padStart(2, "0")}`;
+
+      /* Apply the 3D transitions only after the initial card positions are set. */
+      carousel.classList.add("is-ready");
     }
 
     function setCarouselIndex(index) {
