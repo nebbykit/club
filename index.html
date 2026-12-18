@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fb">
+  <meta name="theme-color" content="#101322">
   <meta name="description" content="Explore Bitcoin Cash wallets, apps, merchants, tools, and community projects.">
   <title>Nebby — Cross-Chain BCH Guide</title>
 
@@ -23,25 +23,6 @@
 
   <style>
     :root {
-      color-scheme: light;
-      --page: #f7f8fb;
-      --surface: #fff;
-      --surface-alt: #f1f4f9;
-      --ink: #17213a;
-      --muted: #69748a;
-      --line: #e1e6ef;
-      --blue: #4263ff;
-      --blue-soft: #edf0ff;
-      --mint: #1bc99a;
-      --mint-soft: #e7fbf4;
-      --shadow: 0 6px 18px rgba(29,45,88,.06);
-      --shade: rgba(13,20,48,.65);
-      --focus: #4263ff;
-      --danger: #c64561;
-      --gold-soft: #fff5df;
-    }
-
-    html[data-theme="dark"] {
       color-scheme: dark;
       --page: #101322;
       --surface: #191d30;
@@ -58,6 +39,25 @@
       --focus: #aebaff;
       --danger: #ff91a9;
       --gold-soft: #3b3324;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: #f7f8fb;
+      --surface: #fff;
+      --surface-alt: #f1f4f9;
+      --ink: #17213a;
+      --muted: #69748a;
+      --line: #e1e6ef;
+      --blue: #4263ff;
+      --blue-soft: #edf0ff;
+      --mint: #1bc99a;
+      --mint-soft: #e7fbf4;
+      --shadow: 0 6px 18px rgba(29,45,88,.06);
+      --shade: rgba(13,20,48,.65);
+      --focus: #4263ff;
+      --danger: #c64561;
+      --gold-soft: #fff5df;
     }
 
     * { box-sizing: border-box; }
@@ -1485,7 +1485,7 @@
           </button>
         </section>
 
-        <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
             <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -2051,7 +2051,7 @@ const figures = [
     let addressLookupId = 0;
 
     function setTheme(theme) {
-      const value = theme === "dark" ? "dark" : "light";
+      const value = theme === "light" ? "light" : "dark";
       document.documentElement.dataset.theme = value;
 
       const next = value === "dark" ? "light" : "dark";
