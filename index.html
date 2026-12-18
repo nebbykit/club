@@ -2491,12 +2491,17 @@ const figures = [
           tags.append(detailTag);
         }
 
-        if (item.activetokenTag === true) {
-          const activeTokenTag = document.createElement("span");
-          activeTokenTag.className = "tag activetoken";
-          activeTokenTag.textContent = "Active token";
-          tags.append(activeTokenTag);
-        }
+        if (Array.isArray(item.labels)) {
+  item.labels.forEach(label => {
+    const text = normalizeText(label);
+    if (!text) return;
+
+    const labelTag = document.createElement("span");
+    labelTag.className = "tag";
+    labelTag.textContent = text;
+    tags.append(labelTag);
+  });
+}
 
         main.append(titleRow, description);
         if (tags.childElementCount) main.append(tags);
