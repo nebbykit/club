@@ -92,7 +92,6 @@
       padding: 0 clamp(14px, 2.5vw, 32px) 40px;
     }
 
-    /* Header */
     .header {
       position: relative;
       z-index: 20;
@@ -174,7 +173,6 @@
       transform: rotate(180deg);
     }
 
-    /* Satoshis-per-dollar header widget */
     .header-rate {
       display: flex;
       min-width: 142px;
@@ -233,7 +231,6 @@
       color: var(--ink);
     }
 
-    /* Compact toolkit menu */
     .toolkit-menu {
       position: fixed;
       top: 70px;
@@ -431,7 +428,6 @@
     html[data-theme="dark"] .sun-icon { display: block; }
     html[data-theme="dark"] .moon-icon { display: none; }
 
-    /* Hero */
     .hero {
       position: relative;
       display: grid;
@@ -578,7 +574,6 @@
       will-change: transform;
     }
 
-    /* Enable 3D transitions only after the initial positions are rendered. */
     .carousel.is-ready .carousel-card {
       transition:
         transform .68s cubic-bezier(.2,.75,.15,1),
@@ -668,7 +663,6 @@
       text-align: center;
     }
 
-    /* Directory */
     .directory {
       margin-top: 27px;
       scroll-margin-top: 20px;
@@ -946,7 +940,6 @@
 
     .footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Dialogs */
     .overlay {
       position: fixed;
       inset: 0;
@@ -2141,7 +2134,6 @@ const figures = [
       carouselCount.textContent =
         `${String(carouselIndex + 1).padStart(2, "0")} / ${String(carouselCards.length).padStart(2, "0")}`;
 
-      /* Apply the 3D transitions only after the initial card positions are set. */
       carousel.classList.add("is-ready");
     }
 
@@ -2492,16 +2484,16 @@ const figures = [
         }
 
         if (Array.isArray(item.labels)) {
-  item.labels.forEach(label => {
-    const text = normalizeText(label);
-    if (!text) return;
+          item.labels.forEach(label => {
+            const text = normalizeText(label);
+            if (!text) return;
 
-    const labelTag = document.createElement("span");
-    labelTag.className = "tag";
-    labelTag.textContent = text;
-    tags.append(labelTag);
-  });
-}
+            const labelTag = document.createElement("span");
+            labelTag.className = "tag";
+            labelTag.textContent = text;
+            tags.append(labelTag);
+          });
+        }
 
         main.append(titleRow, description);
         if (tags.childElementCount) main.append(tags);
