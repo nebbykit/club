@@ -95,14 +95,16 @@
     }
 
     .header {
-      position: relative;
-      z-index: 20;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
       min-height: 64px;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       border-bottom: 1px solid var(--line);
+      background: var(--page);
     }
 
     .brand {
@@ -273,8 +275,6 @@
       gap: 8px;
     }
 
-    /* Keep toolkit labels at stable sizes; do not let grid sizing or mobile
-       text autosizing shrink or enlarge the text unexpectedly. */
     .toolkit-menu button {
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
@@ -1251,8 +1251,12 @@
       .shell { padding: 0 14px 32px; }
 
       .header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
         min-height: 58px;
         gap: 8px;
+        background: var(--page);
       }
 
       .header-actions { gap: 6px; }
@@ -2085,14 +2089,19 @@ const figures = [
       const button = $("#themeToggle");
       button.setAttribute("aria-label", `Switch to ${next} mode`);
       button.title = `Switch theme to ${next}`;
-      $('meta[name="theme-color"]').content = value === "dark" ? "#101322" : "#f7f8fb";
 
-      try { localStorage.setItem("nebby-theme", value); } catch {}
+      $('meta[name="theme-color"]').content =
+        value === "dark" ? "#101322" : "#f7f8fb";
+
+      try {
+        localStorage.setItem("nebby-theme", value);
+      } catch {}
     }
 
     $("#themeToggle").addEventListener("click", () => {
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
+
     setTheme(document.documentElement.dataset.theme);
 
     /* Carousel */
@@ -2122,10 +2131,12 @@ const figures = [
         dot.className = "carousel-dot";
         dot.setAttribute("aria-label", `Show featured image ${index + 1}`);
         dot.setAttribute("aria-current", String(index === carouselIndex));
+
         dot.addEventListener("click", () => {
           setCarouselIndex(index);
           restartCarousel();
         });
+
         carouselDots.append(dot);
       });
     }
@@ -2181,7 +2192,9 @@ const figures = [
 
     function startCarousel() {
       stopCarousel();
+
       if (reducedMotion.matches || document.hidden || isDragging) return;
+
       carouselTimer = setInterval(() => moveCarousel(1), 4200);
     }
 
@@ -2224,7 +2237,10 @@ const figures = [
         stopCarousel();
         card.classList.add("is-dragging");
 
-        try { card.setPointerCapture(event.pointerId); } catch {}
+        try {
+          card.setPointerCapture(event.pointerId);
+        } catch {}
+
         event.preventDefault();
       });
 
@@ -2273,6 +2289,7 @@ const figures = [
 
       card.addEventListener("lostpointercapture", event => {
         if (event.pointerId !== activePointer) return;
+
         resetPointerTilt(card);
         activePointer = null;
         dragCard = null;
@@ -2348,24 +2365,40 @@ const figures = [
     const toolkitMenu = $("#toolkitMenu");
     const toolkitWrap = $("#toolkitWrap");
 
+    function isToolkitMenuOpen() {
+      return toolkitToggle.getAttribute("aria-expanded") === "true";
+    }
+
     function closeToolkitMenu(restoreFocus = false) {
+      if (!isToolkitMenuOpen()) return;
+
       toolkitMenu.hidden = true;
       toolkitToggle.setAttribute("aria-expanded", "false");
+
       if (restoreFocus) toolkitToggle.focus();
     }
 
+    function openToolkitMenu() {
+      toolkitMenu.hidden = false;
+      toolkitToggle.setAttribute("aria-expanded", "true");
+    }
+
     toolkitToggle.addEventListener("click", () => {
-      const isOpen = toolkitToggle.getAttribute("aria-expanded") === "true";
-      toolkitMenu.hidden = isOpen;
-      toolkitToggle.setAttribute("aria-expanded", String(!isOpen));
+      if (isToolkitMenuOpen()) {
+        closeToolkitMenu();
+      } else {
+        openToolkitMenu();
+      }
     });
 
     document.addEventListener("click", event => {
-      if (!toolkitWrap.contains(event.target)) closeToolkitMenu();
+      if (isToolkitMenuOpen() && !toolkitWrap.contains(event.target)) {
+        closeToolkitMenu();
+      }
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && toolkitToggle.getAttribute("aria-expanded") === "true") {
+      if (event.key === "Escape" && isToolkitMenuOpen()) {
         closeToolkitMenu(true);
       }
     });
@@ -2392,7 +2425,10 @@ const figures = [
 
       const name = normalizeText(item.caption);
       const itemCategories = Array.isArray(item.categories) ? item.categories : [];
-      const prefixes = [...itemCategories, name].filter(Boolean).sort((a, b) => b.length - a.length);
+      const prefixes = [...itemCategories, name]
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length);
+
       let changed = true;
 
       while (changed && text) {
@@ -2440,6 +2476,7 @@ const figures = [
 
         function addFallbackLogo() {
           if ($(".logo-fallback", logo)) return;
+
           const fallback = document.createElement("span");
           fallback.className = "logo-fallback";
           fallback.setAttribute("aria-hidden", "true");
@@ -2455,6 +2492,7 @@ const figures = [
           image.height = 40;
           image.decoding = "async";
           image.loading = index < 6 ? "eager" : "lazy";
+
           if (index < 3) image.fetchPriority = "high";
 
           image.onerror = () => {
@@ -2523,7 +2561,9 @@ const figures = [
         }
 
         main.append(titleRow, description);
+
         if (tags.childElementCount) main.append(tags);
+
         card.append(logo, main);
         container.append(card);
       });
@@ -2543,6 +2583,7 @@ const figures = [
           itemCategories.some(category => category.toLocaleLowerCase().includes(searchText));
 
         card.hidden = !(categoryMatches && searchMatches);
+
         if (!card.hidden) visible++;
       });
 
@@ -2554,7 +2595,9 @@ const figures = [
         empty.className = "empty-state";
 
         const heading = document.createElement("strong");
-        heading.textContent = figures.length ? "No matches found" : "The directory is ready for listings";
+        heading.textContent = figures.length
+          ? "No matches found"
+          : "The directory is ready for listings";
 
         const message = document.createElement("span");
         message.textContent = figures.length
@@ -2583,6 +2626,7 @@ const figures = [
 
         const label = document.createElement("span");
         label.textContent = category;
+
         button.append(dot, label);
         nav.append(button);
       });
@@ -2609,6 +2653,7 @@ const figures = [
     document.addEventListener("keydown", event => {
       if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey) {
         const activeTag = document.activeElement?.tagName;
+
         if (activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
           event.preventDefault();
           $("#search").focus();
@@ -2633,6 +2678,7 @@ const figures = [
       overlay.setAttribute("aria-hidden", "true");
 
       if (!$(".overlay.open")) document.body.classList.remove("dialog-open");
+
       document.getElementById(overlay.dataset.triggerId)?.focus();
     }
 
@@ -2698,6 +2744,7 @@ const figures = [
         });
 
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
         return response;
       } finally {
         clearTimeout(timeout);
@@ -2812,6 +2859,7 @@ const figures = [
       }
 
       const usd = bch * currentUsdRate;
+
       $("#outUsd").textContent = Number.isFinite(usd)
         ? new Intl.NumberFormat("en-US", {
             style: "currency",
@@ -2828,8 +2876,10 @@ const figures = [
       try {
         const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY) || "null");
         const rate = Number(cached?.rate);
+
         if (Number.isFinite(rate) && rate > 0) return rate;
       } catch {}
+
       return null;
     }
 
@@ -2874,6 +2924,7 @@ const figures = [
       rateLoadPromise = (async () => {
         try {
           const result = await fetchLiveBchUsdRate();
+
           if (requestId !== priceRequestId || !volatilityOn) return;
 
           currentUsdRate = result.rate;
@@ -2915,6 +2966,7 @@ const figures = [
 
     function scheduleNextPriceRefresh() {
       clearTimeout(priceRefreshTimer);
+
       if (!volatilityOn || document.hidden) return;
 
       const delay = priceFailureCount > 0
@@ -2987,7 +3039,9 @@ const figures = [
       if (!record || typeof record !== "object") return "";
 
       for (const key of ["address", "miner", "wallet", "paymentAddress"]) {
-        if (typeof record[key] === "string" && record[key].trim()) return record[key].trim();
+        if (typeof record[key] === "string" && record[key].trim()) {
+          return record[key].trim();
+        }
       }
 
       return "";
@@ -2995,7 +3049,11 @@ const figures = [
 
     async function fetchMinerPage(params) {
       const url = new URL(MINER_API);
-      Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, String(value)));
+
+      Object.entries(params).forEach(([key, value]) => {
+        url.searchParams.set(key, String(value));
+      });
+
       const response = await fetchWithTimeout(url.toString(), 12000);
       return extractRecords(await response.json());
     }
@@ -3003,7 +3061,11 @@ const figures = [
     const CASHADDR_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
     const CASHADDR_PREFIX = "bitcoincash";
     const CASHADDR_GENERATORS = [
-      0x98f2bc8e61n, 0x79b76d99e2n, 0xf33e5fb3c4n, 0xae2eabe2a8n, 0x1e4f43e470n
+      0x98f2bc8e61n,
+      0x79b76d99e2n,
+      0xf33e5fb3c4n,
+      0xae2eabe2a8n,
+      0x1e4f43e470n
     ];
 
     function cashaddrPolymod(values) {
@@ -3033,7 +3095,10 @@ const figures = [
       const maxAccumulator = (1 << (fromBits + toBits - 1)) - 1;
 
       for (const value of data) {
-        if (value < 0 || (value >> fromBits) !== 0) throw new Error("Invalid CashAddr data.");
+        if (value < 0 || (value >> fromBits) !== 0) {
+          throw new Error("Invalid CashAddr data.");
+        }
+
         accumulator = ((accumulator << fromBits) | value) & maxAccumulator;
         bits += fromBits;
 
@@ -3054,6 +3119,7 @@ const figures = [
 
     function decodeCashAddr(address) {
       const input = String(address).trim();
+
       if (!input) throw new Error("Address is empty.");
 
       if (input !== input.toLowerCase() && input !== input.toUpperCase()) {
@@ -3065,25 +3131,39 @@ const figures = [
       const prefix = separator === -1 ? CASHADDR_PREFIX : normalized.slice(0, separator);
       const encoded = separator === -1 ? normalized : normalized.slice(separator + 1);
 
-      if (prefix !== CASHADDR_PREFIX) throw new Error(`Not a ${CASHADDR_PREFIX}: address.`);
-      if (!encoded || encoded.includes(":")) throw new Error("Malformed CashAddr.");
+      if (prefix !== CASHADDR_PREFIX) {
+        throw new Error(`Not a ${CASHADDR_PREFIX}: address.`);
+      }
+
+      if (!encoded || encoded.includes(":")) {
+        throw new Error("Malformed CashAddr.");
+      }
 
       const values = [];
 
       for (const char of encoded) {
         const value = CASHADDR_CHARSET.indexOf(char);
-        if (value === -1) throw new Error("CashAddr contains an invalid character.");
+
+        if (value === -1) {
+          throw new Error("CashAddr contains an invalid character.");
+        }
+
         values.push(value);
       }
 
-      if (values.length < 8) throw new Error("CashAddr checksum is missing.");
+      if (values.length < 8) {
+        throw new Error("CashAddr checksum is missing.");
+      }
 
       if (cashaddrPolymod([...cashaddrPrefixExpand(prefix), ...values]) !== 0n) {
         throw new Error("CashAddr checksum is invalid.");
       }
 
       const payload = convertBits(values.slice(0, -8), 5, 8, false);
-      if (!payload.length) throw new Error("CashAddr payload is empty.");
+
+      if (!payload.length) {
+        throw new Error("CashAddr payload is empty.");
+      }
 
       const version = payload[0];
       const hash = payload.slice(1);
@@ -3091,8 +3171,13 @@ const figures = [
       const sizeCode = version & 7;
       const hashSizes = [20, 24, 28, 32, 40, 48, 56, 64];
 
-      if (hash.length !== hashSizes[sizeCode]) throw new Error("CashAddr hash size does not match its version.");
-      if (type > 3) throw new Error("Unsupported CashAddr address type.");
+      if (hash.length !== hashSizes[sizeCode]) {
+        throw new Error("CashAddr hash size does not match its version.");
+      }
+
+      if (type > 3) {
+        throw new Error("Unsupported CashAddr address type.");
+      }
 
       return { prefix, version, type, sizeCode, hash };
     }
@@ -3104,6 +3189,7 @@ const figures = [
         ...data,
         0, 0, 0, 0, 0, 0, 0, 0
       ]);
+
       const checksumSymbols = [];
 
       for (let i = 0; i < 8; i++) {
@@ -3111,14 +3197,19 @@ const figures = [
         checksumSymbols.push(Number((checksum >> shift) & 31n));
       }
 
-      return `${prefix}:${[...data, ...checksumSymbols].map(value => CASHADDR_CHARSET[value]).join("")}`;
+      const encoded = [...data, ...checksumSymbols]
+        .map(value => CASHADDR_CHARSET[value])
+        .join("");
+
+      return `${prefix}:${encoded}`;
     }
 
     function toCashTokensAwareAddress(address) {
       const decoded = decodeCashAddr(address);
 
       if (decoded.type === 2 || decoded.type === 3) {
-        return `${CASHADDR_PREFIX}:${String(address).trim().toLowerCase().split(":").pop()}`;
+        const encoded = String(address).trim().toLowerCase().split(":").pop();
+        return `${CASHADDR_PREFIX}:${encoded}`;
       }
 
       if (decoded.type !== 0 && decoded.type !== 1) {
@@ -3130,7 +3221,11 @@ const figures = [
     }
 
     async function loadMinerAddresses(targetCount) {
-      const target = Math.min(MINER_MAX_ADDRESSES, Math.max(1, Math.floor(Number(targetCount) || 1)));
+      const target = Math.min(
+        MINER_MAX_ADDRESSES,
+        Math.max(1, Math.floor(Number(targetCount) || 1))
+      );
+
       const loadId = ++minerLoadId;
       const output = $("#minerOutput");
       const status = $("#minerStatus");
@@ -3158,8 +3253,8 @@ const figures = [
         const signature = values.map(value => value.toLowerCase()).join("|");
 
         if (!signature || seenPages.has(signature)) return false;
-        seenPages.add(signature);
 
+        seenPages.add(signature);
         const previousSize = addressMap.size;
 
         values.forEach(address => {
@@ -3172,7 +3267,9 @@ const figures = [
 
       try {
         const firstPage = await fetchMinerPage({ limit: MINER_MAX_ADDRESSES });
+
         if (loadId !== minerLoadId) return;
+
         addPage(firstPage);
 
         const paginationStrategies = [
@@ -3182,7 +3279,11 @@ const figures = [
         ];
 
         for (const makeParams of paginationStrategies) {
-          for (let page = 2; page <= MINER_MAX_PAGES && addressMap.size < MINER_MAX_ADDRESSES; page++) {
+          for (
+            let page = 2;
+            page <= MINER_MAX_PAGES && addressMap.size < MINER_MAX_ADDRESSES;
+            page++
+          ) {
             if (loadId !== minerLoadId) return;
 
             let records;
@@ -3196,6 +3297,7 @@ const figures = [
             if (loadId !== minerLoadId || !records.length) break;
 
             const added = addPage(records);
+
             if (!added || records.length < MINER_PAGE_SIZE) break;
           }
 
@@ -3208,7 +3310,10 @@ const figures = [
         const convertToTokens = $("#cashTokensAware").checked;
 
         const paymentRows = selected.map(address => {
-          const outputAddress = convertToTokens ? toCashTokensAwareAddress(address) : address;
+          const outputAddress = convertToTokens
+            ? toCashTokensAwareAddress(address)
+            : address;
+
           return `${outputAddress}, ${amount}`;
         });
 
@@ -3223,7 +3328,8 @@ const figures = [
           console.error("Could not load or convert operator addresses:", error);
           output.value = "";
           copyButton.disabled = true;
-          status.textContent = `Could not create payment list: ${error.message || "Please try again."}`;
+          status.textContent =
+            `Could not create payment list: ${error.message || "Please try again."}`;
         }
       } finally {
         if (loadId === minerLoadId) {
@@ -3241,15 +3347,22 @@ const figures = [
       $("#minerOutput").value = "";
       $("#minerCopy").disabled = true;
       $("#minerStatus").textContent = message;
-      document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
+
+      document.querySelectorAll(".miner-size").forEach(button => {
+        button.disabled = false;
+      });
     }
 
     $("#minerAmount").addEventListener("input", () => {
-      if ($("#minerOutput").value) invalidateMinerList("Amount changed. Choose a batch size again.");
+      if ($("#minerOutput").value) {
+        invalidateMinerList("Amount changed. Choose a batch size again.");
+      }
     });
 
     $("#cashTokensAware").addEventListener("change", () => {
-      if ($("#minerOutput").value) invalidateMinerList("Address format changed. Choose a batch size again.");
+      if ($("#minerOutput").value) {
+        invalidateMinerList("Address format changed. Choose a batch size again.");
+      }
     });
 
     $("#minerCopy").addEventListener("click", async () => {
@@ -3262,6 +3375,7 @@ const figures = [
       } catch {
         output.focus();
         output.select();
+
         status.textContent = document.execCommand("copy")
           ? "Payment list copied."
           : "Copy failed. Select and copy the list manually.";
@@ -3275,7 +3389,10 @@ const figures = [
       $("#cashTokensAware").checked = false;
       $("#minerStatus").textContent = "Choose a batch size to begin.";
       $("#minerCopy").disabled = true;
-      document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
+
+      document.querySelectorAll(".miner-size").forEach(button => {
+        button.disabled = false;
+      });
     });
 
     /* Address lookup */
@@ -3286,6 +3403,7 @@ const figures = [
 
     function formatBch(valueInSats) {
       const value = Number(valueInSats);
+
       if (!Number.isFinite(value)) return "Unavailable";
 
       return `${(value / SATS_PER_BCH).toLocaleString("en-US", {
@@ -3296,7 +3414,10 @@ const figures = [
 
     function extractAddressStats(payload, address) {
       const data = payload?.data;
-      const record = data?.[address] || data?.[address.toLowerCase()] || Object.values(data || {})[0];
+      const record = data?.[address] ||
+        data?.[address.toLowerCase()] ||
+        Object.values(data || {})[0];
+
       const addressInfo = record?.address || record;
       const balance = addressInfo?.balance ?? record?.balance;
       const txCount = addressInfo?.transaction_count ??
@@ -3329,13 +3450,16 @@ const figures = [
       result.textContent = "Checking address…";
 
       try {
-        const url = `${ADDRESS_API_BASE}${encodeURIComponent(address)}?limit=0`;
+        const url =
+          `${ADDRESS_API_BASE}${encodeURIComponent(address)}?limit=0`;
+
         const response = await fetchWithTimeout(url, 12000);
         const payload = await response.json();
 
         if (lookupId !== addressLookupId) return;
 
         const stats = extractAddressStats(payload, address);
+
         if (stats.balance === null && stats.txCount === null) {
           throw new Error("No address data was returned.");
         }
@@ -3344,24 +3468,33 @@ const figures = [
         title.textContent = compactAddress(address);
 
         const details = document.createElement("span");
-        const balanceText = stats.balance === null ? "Unavailable" : formatBch(stats.balance);
+        const balanceText =
+          stats.balance === null ? "Unavailable" : formatBch(stats.balance);
         const txText = stats.txCount === null
           ? "Unavailable"
           : new Intl.NumberFormat("en-US").format(stats.txCount);
-        details.textContent = ` · Balance: ${balanceText} · Transactions: ${txText}`;
+
+        details.textContent =
+          ` · Balance: ${balanceText} · Transactions: ${txText}`;
 
         const explorerLink = document.createElement("a");
-        explorerLink.href = `https://blockchair.com/bitcoin-cash/address/${encodeURIComponent(address)}`;
+        explorerLink.href =
+          `https://blockchair.com/bitcoin-cash/address/${encodeURIComponent(address)}`;
         explorerLink.target = "_blank";
         explorerLink.rel = "noopener noreferrer";
         explorerLink.textContent = " View";
-        explorerLink.setAttribute("aria-label", "View this address in the Blockchair explorer");
+        explorerLink.setAttribute(
+          "aria-label",
+          "View this address in the Blockchair explorer"
+        );
 
         result.replaceChildren(title, details, explorerLink);
       } catch (error) {
         if (lookupId !== addressLookupId) return;
+
         console.error("BCH address lookup failed:", error);
-        result.textContent = "Could not retrieve address data. Check the address or try again later.";
+        result.textContent =
+          "Could not retrieve address data. Check the address or try again later.";
       } finally {
         if (lookupId === addressLookupId) button.disabled = false;
       }
