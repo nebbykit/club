@@ -39,6 +39,12 @@
       --focus: #aebaff;
       --danger: #ff91a9;
       --gold-soft: #3b3324;
+      --space-1: clamp(4px, .5vw, 6px);
+      --space-2: clamp(7px, .8vw, 10px);
+      --space-3: clamp(10px, 1.2vw, 14px);
+      --space-4: clamp(14px, 1.8vw, 20px);
+      --space-5: clamp(20px, 2.8vw, 32px);
+      --space-6: clamp(28px, 4vw, 44px);
     }
 
     html[data-theme="light"] {
@@ -68,7 +74,9 @@
     }
 
     body {
+      width: 100%;
       margin: 0;
+      overflow-x: clip;
       background: var(--page);
       color: var(--ink);
       font-family: "DM Sans", sans-serif;
@@ -79,6 +87,8 @@
     button, input, textarea { font: inherit; }
     button { color: inherit; }
     a { color: inherit; }
+    img, svg, input, textarea, button { max-width: 100%; }
+    button, input, textarea { min-width: 0; }
     [hidden] { display: none !important; }
 
     :focus-visible {
@@ -87,9 +97,9 @@
     }
 
     .shell {
-      width: min(1280px, 100%);
+      width: min(100%, 1280px);
       margin-inline: auto;
-      padding: 0 clamp(14px, 2.5vw, 32px) 40px;
+      padding: 0 clamp(12px, 2.5vw, 32px) var(--space-6);
     }
 
     .header {
@@ -99,7 +109,7 @@
       min-height: 62px;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: var(--space-3);
       border-bottom: 1px solid var(--line);
     }
 
@@ -126,9 +136,10 @@
 
     .header-actions {
       display: flex;
+      min-width: 0;
       flex: 0 0 auto;
       align-items: center;
-      gap: 7px;
+      gap: var(--space-2);
     }
 
     .toolkit-wrap { position: relative; }
@@ -234,9 +245,9 @@
     .toolkit-menu {
       position: fixed;
       top: 70px;
-      right: max(14px, calc((100vw - 1280px) / 2 + 32px));
+      right: max(12px, calc((100vw - 1280px) / 2 + 32px));
       z-index: 30;
-      width: min(400px, calc(100vw - 28px));
+      width: min(400px, calc(100vw - 24px));
       max-height: min(78dvh, 610px);
       overflow: auto;
       overscroll-behavior: contain;
@@ -253,7 +264,7 @@
     .toolkit-tools {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      gap: var(--space-2);
     }
 
     .toolkit-item {
@@ -294,7 +305,7 @@
 
     .toolkit-panel {
       min-width: 0;
-      margin-top: 7px;
+      margin-top: var(--space-3);
       padding: 10px;
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -306,7 +317,7 @@
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 5px 9px;
-      margin-top: 7px;
+      margin-top: var(--space-3);
       padding: 9px 10px;
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -433,10 +444,10 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(18px, 3vw, 38px);
+      gap: clamp(16px, 3vw, 38px);
       min-height: clamp(310px, 33vw, 420px);
       margin-top: 16px;
-      padding: clamp(25px, 3.5vw, 44px);
+      padding: clamp(18px, 3.5vw, 44px);
       overflow: hidden;
       border: 1px solid rgba(255,255,255,.15);
       border-radius: 16px;
@@ -513,14 +524,15 @@
     .hero h1 {
       max-width: 100%;
       margin: 20px 0 12px;
-      font: 800 clamp(40px, 5vw, 68px)/.99 "Manrope", sans-serif;
+      font: 800 clamp(2.1rem, 5.5vw, 4.25rem)/1.02 "Manrope", sans-serif;
       letter-spacing: -.075em;
       text-wrap: balance;
+      overflow-wrap: anywhere;
     }
 
     .hero h1 .hero-line {
       display: block;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     .hero h1 .hero-accent { color: #89ffe0; }
@@ -531,6 +543,7 @@
       color: rgba(255,255,255,.84);
       font-size: 12px;
       line-height: 1.6;
+      overflow-wrap: anywhere;
     }
 
     .carousel {
@@ -548,7 +561,7 @@
     .carousel-stage {
       position: relative;
       width: 100%;
-      height: clamp(240px, 28vw, 360px);
+      height: clamp(190px, 28vw, 360px);
       transform-style: preserve-3d;
       touch-action: pan-y;
     }
@@ -558,7 +571,7 @@
       top: 50%;
       left: 50%;
       display: block;
-      width: clamp(160px, 17vw, 220px);
+      width: clamp(135px, 17vw, 220px);
       aspect-ratio: 1;
       height: auto;
       padding: 0;
@@ -635,7 +648,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-top: -2px;
+      margin-top: 6px;
     }
 
     .carousel-dots { display: flex; align-items: center; gap: 6px; }
@@ -664,42 +677,13 @@
     }
 
     .directory {
-      margin-top: 27px;
+      margin-top: clamp(20px, 3vw, 30px);
       scroll-margin-top: 20px;
     }
 
-    .section-heading {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-
-    .section-kicker {
-      margin: 0 0 4px;
-      color: var(--blue);
-      font: 500 9px "DM Mono", monospace;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font: 700 clamp(1.55rem, 2.8vw, 2.15rem) "Manrope", sans-serif;
-      letter-spacing: -.065em;
-    }
-
-    .section-heading p {
-      max-width: 340px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
     .directory-box {
-      padding: 13px;
+      min-width: 0;
+      padding: clamp(10px, 1.5vw, 16px);
       border: 1px solid var(--line);
       border-radius: 11px;
       background: var(--surface);
@@ -709,10 +693,10 @@
     .search-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 7px;
+      gap: var(--space-2);
     }
 
-    .search-wrap { position: relative; }
+    .search-wrap { position: relative; min-width: 0; }
 
     .search-wrap svg {
       position: absolute;
@@ -756,13 +740,14 @@
       background: var(--surface-alt);
       color: var(--muted);
       font: 9px "DM Mono", monospace;
+      white-space: nowrap;
     }
 
     .filter-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 9px;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
     }
 
     .filter {
@@ -800,16 +785,16 @@
     #figures {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
-      margin-top: 14px;
+      gap: clamp(8px, 1vw, 12px);
+      margin-top: var(--space-4);
     }
 
     .project-card {
       display: flex;
       min-width: 0;
       min-height: 104px;
-      gap: 9px;
-      padding: 11px;
+      gap: var(--space-3);
+      padding: clamp(10px, 1.2vw, 14px);
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -850,13 +835,17 @@
       object-fit: contain;
     }
 
-    .project-main { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .project-main {
+      min-width: 0;
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
 
     .project-title-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 5px;
+      gap: var(--space-2);
     }
 
     .project-name {
@@ -881,11 +870,11 @@
       margin: 5px 0 7px;
       color: var(--muted);
       font-size: 9px;
-      line-height: 1.45;
+      line-height: 1.5;
       overflow-wrap: anywhere;
     }
 
-    .project-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 
     .tag {
       padding: 2px 5px;
@@ -924,8 +913,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 23px;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
       padding-top: 12px;
       border-top: 1px solid var(--line);
       color: var(--muted);
@@ -956,7 +945,7 @@
     .dialog {
       position: relative;
       width: min(100%, 560px);
-      max-height: 90vh;
+      max-height: min(90dvh, 900px);
       overflow: auto;
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -971,7 +960,7 @@
     }
 
     .dialog-header {
-      padding: 17px 19px 13px;
+      padding: 17px clamp(14px, 3vw, 20px) 13px;
       border-bottom: 1px solid var(--line);
       background: var(--surface-alt);
     }
@@ -987,10 +976,11 @@
       color: var(--muted);
       font-size: 10px;
       line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .dialog-header a { color: var(--blue); font-weight: 700; text-underline-offset: 2px; }
-    .dialog-body { padding: 14px 19px 18px; }
+    .dialog-body { padding: 14px clamp(14px, 3vw, 20px) 18px; }
 
     .close-button {
       position: absolute;
@@ -1020,7 +1010,7 @@
 
     .steps li {
       display: grid;
-      grid-template-columns: 24px 1fr;
+      grid-template-columns: 24px minmax(0, 1fr);
       gap: 8px;
       padding: 9px;
       border: 1px solid var(--line);
@@ -1102,7 +1092,7 @@
     }
 
     .miner-option input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--blue); }
-    .miner-controls { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; margin-bottom: 10px; }
+    .miner-controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
 
     .miner-size {
       min-height: 30px;
@@ -1159,7 +1149,7 @@
     .clear-button:hover { border-color: var(--danger); color: var(--danger); }
 
     .calculator-dialog { width: min(100%, 470px); }
-    .calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+    .calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-top: 11px; }
     .field label { display: block; margin-bottom: 4px; color: var(--muted); font: 8px "DM Mono", monospace; }
 
     .field input {
@@ -1173,7 +1163,7 @@
       font-size: 11px;
     }
 
-    .calc-results { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 9px; }
+    .calc-results { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-2); margin-top: 9px; }
 
     .calc-result {
       min-width: 0;
@@ -1212,30 +1202,31 @@
       .hero {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 18px;
-        padding: 26px;
+        padding: clamp(18px, 3vw, 28px);
       }
 
-      .hero h1 { font-size: clamp(38px, 5.3vw, 54px); }
+      .hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.4rem); }
       .carousel-stage { height: 250px; }
       .carousel-card { width: clamp(145px, 19vw, 180px); }
       #figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 650px) {
-      .shell { padding: 0 13px 30px; }
+      .shell { padding-inline: 13px; padding-bottom: 30px; }
 
       .header {
         min-height: 56px;
         gap: 7px;
       }
 
-      .header-actions { gap: 5px; }
+      .header-actions { gap: 6px; }
       .toolkit-button, .theme-button { min-height: 33px; }
       .toolkit-button { gap: 5px; padding-inline: 8px; font-size: 9px; }
       .theme-button { width: 33px; padding: 0; }
 
       .header-rate {
         min-width: 0;
+        max-width: 190px;
         min-height: 33px;
         gap: 5px;
         padding: 3px 5px 3px 7px;
@@ -1258,10 +1249,10 @@
 
       .hero {
         grid-template-columns: minmax(0, 1fr);
-        gap: 1px;
+        gap: var(--space-2);
         min-height: 0;
         margin-top: 12px;
-        padding: 21px 17px 12px;
+        padding: clamp(16px, 5vw, 24px);
         border-radius: 13px;
       }
 
@@ -1270,18 +1261,18 @@
       .hero h1 {
         max-width: 100%;
         margin: 17px 0 9px;
-        font-size: clamp(39px, 9.8vw, 58px);
-        line-height: .99;
+        font-size: clamp(2.25rem, 9vw, 3.6rem);
+        line-height: 1.02;
       }
 
       .hero-description {
         max-width: 500px;
-        font-size: 10px;
+        font-size: clamp(.75rem, 2.8vw, .9rem);
       }
 
       .carousel { margin-top: 2px; }
-      .carousel-stage { height: clamp(205px, 57vw, 255px); }
-      .carousel-card { width: clamp(140px, 40vw, 175px); }
+      .carousel-stage { height: clamp(200px, 58vw, 270px); }
+      .carousel-card { width: clamp(138px, 40vw, 180px); }
 
       .carousel-card.is-left {
         transform: translate(-106%,-50%) translateZ(-60px) rotateY(24deg) rotateX(3deg) scale(.77);
@@ -1293,14 +1284,6 @@
 
       .directory { margin-top: 22px; }
 
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .section-heading p { max-width: 430px; }
-      .directory-box { padding: 10px; }
       #figures { grid-template-columns: 1fr; }
 
       .project-card {
@@ -1323,18 +1306,27 @@
       }
     }
 
-    @media (max-width: 390px) {
-      .shell { padding-right: 10px; padding-left: 10px; }
-      .brand { gap: 6px; font-size: 13px; }
-      .brand img { width: 30px; height: 30px; }
-      .toolkit-button { gap: 4px; padding-inline: 7px; font-size: 8px; }
-      .theme-button { width: 31px; min-height: 31px; }
-
-      .header-rate {
-        gap: 4px;
-        padding-inline: 5px;
+    @media (max-width: 420px) {
+      .header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding-block: 8px;
       }
 
+      .header-actions {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .header-rate {
+        flex: 1 1 125px;
+        max-width: none;
+      }
+
+      .toolkit-button { gap: 4px; padding-inline: 7px; font-size: 8px; }
+      .theme-button { width: 31px; min-height: 31px; }
       .header-rate-label { font-size: 6px; }
       .header-rate-value { font-size: 9px; }
       .rate-refresh { gap: 3px; padding-inline: 4px; font-size: 7px; }
@@ -1346,7 +1338,7 @@
         max-height: calc(100dvh - 70px);
       }
 
-      .toolkit-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .toolkit-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
       .toolkit-item { min-height: 62px; gap: 3px; padding: 7px; }
       .toolkit-item strong { font-size: 9px; }
       .toolkit-item small { font-size: 7px; }
@@ -1355,7 +1347,7 @@
       .network-stat-status { max-width: 84px; padding-left: 7px; font-size: 7px; }
 
       .hero { padding: 19px 14px 11px; }
-      .hero h1 { font-size: clamp(36px, 9.7vw, 45px); }
+      .hero h1 { font-size: clamp(2rem, 9.5vw, 2.8rem); }
       .eyebrow { font-size: 8px; }
       .carousel-stage { height: 205px; }
       .carousel-card { width: 140px; }
@@ -1368,6 +1360,8 @@
         transform: translate(-1%,-50%) translateZ(-65px) rotateY(-22deg) rotateX(3deg) scale(.74);
       }
 
+      .search-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .result-count { min-width: 60px; padding-inline: 6px; }
       .calc-inputs, .calc-results { grid-template-columns: 1fr; }
 
       .calc-result {
@@ -1380,12 +1374,12 @@
       .support-footer { align-items: stretch; flex-direction: column; }
       .support-actions { width: 100%; }
       .support-actions button { flex: 1; }
-      .miner-controls { grid-template-columns: repeat(3, 1fr); }
+      .miner-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 340px) {
       .header { gap: 4px; }
-      .header-actions { gap: 3px; }
+      .header-actions { width: 100%; justify-content: space-between; gap: 3px; }
       .brand { font-size: 12px; }
       .brand img { width: 27px; height: 27px; }
       .toolkit-button { padding-inline: 5px; }
@@ -1527,6 +1521,7 @@
         </div>
       </section>
 
+      <section class="directory" id="directory" aria-label="Project directory">
         <div class="directory-box">
           <div class="search-row">
             <div class="search-wrap">
