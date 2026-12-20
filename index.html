@@ -75,6 +75,7 @@
       font-family: "DM Sans", sans-serif;
       font-size: 14px;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body.dialog-open { overflow: hidden; }
@@ -86,6 +87,39 @@
     :focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
+    }
+
+    /* Hide pointer-only focus boxes while preserving keyboard focus indicators. */
+    :where(button, a, input, textarea, select, [tabindex]):focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
+
+    :where(button, a, [tabindex]) {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Prevent accidental text-selection blocks on non-editable interface elements. */
+    button,
+    .project-card,
+    .project-logo,
+    .filter,
+    .toolkit-item,
+    .carousel,
+    .carousel-card,
+    .carousel-card img,
+    .carousel-count,
+    .result-count,
+    .tag,
+    .eyebrow {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input,
+    textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .shell {
@@ -395,17 +429,24 @@
       font-size: 10px;
     }
 
+    /* Full-width status row prevents update times from being clipped. */
     .network-stat-status {
-      grid-column: 2;
-      grid-row: 1 / 4;
-      align-self: center;
-      max-width: 120px;
-      padding-left: 9px;
-      border-left: 1px solid var(--line);
+      grid-column: 1 / -1;
+      grid-row: auto;
+      justify-self: stretch;
+      align-self: auto;
+      max-width: none;
+      min-width: 0;
+      margin-top: 2px;
+      padding: 7px 0 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
       color: var(--muted);
-      font: 10px "DM Mono", monospace;
-      text-align: right;
+      font: 10px/1.45 "DM Mono", monospace;
+      text-align: left;
+      white-space: normal;
       overflow-wrap: anywhere;
+      word-break: normal;
     }
 
     .toolkit-panel-heading {
@@ -1379,7 +1420,7 @@
       .toolkit-item small { font-size: 9px; }
 
       .network-stat { gap: 5px 8px; padding: 9px; }
-      .network-stat-status { max-width: 92px; padding-left: 8px; font-size: 8px; }
+      .network-stat-status { font-size: 9px; }
 
       .hero { padding: 20px 15px 12px; }
       .hero h1 { font-size: clamp(35px, 9.7vw, 47px); }
@@ -1683,7 +1724,6 @@
 
   <script>
     "use strict";
-
 const figures = [
   { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets & Security", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets & Security"] },
   { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets & Security", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets & Security"] },
