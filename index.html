@@ -1711,7 +1711,7 @@
           <div class="field"><label for="tokenQuantity">TOKEN SUPPLY</label><input id="tokenQuantity" type="number" min="0" step="any" inputmode="decimal" placeholder="1000000"></div>
         </div>
         <div class="calc-results" aria-live="polite">
-          <div class="calc-result"><span>MARKET CAP · SATS</span><strong id="outSats">Ꞩ0.00</strong></div>
+          <div class="calc-result"><span>MARKET CAP · SATS</span><strong id="outSats">丰0.00</strong></div>
           <div class="calc-result"><span>MARKET CAP · BCH</span><strong id="outBch">Ƀ0.00</strong></div>
           <div class="calc-result"><span>MARKET CAP · USD</span><strong id="outUsd">Unavailable</strong></div>
         </div>
@@ -2838,7 +2838,7 @@ const figures = [
       }
 
       const satsPerDollar = SATS_PER_BCH / currentUsdRate;
-      satsElement.textContent = `Ꞩ${Math.floor(satsPerDollar).toLocaleString("en-US")}`;
+      satsElement.textContent = `丰${Math.floor(satsPerDollar).toLocaleString("en-US")}`;
 
       priceElement.textContent = `1 BCH = $${currentUsdRate.toLocaleString("en-US", {
         minimumFractionDigits: 2,
@@ -2864,7 +2864,7 @@ const figures = [
       const supplyText = $("#tokenQuantity").value.trim();
 
       if (!priceText || !supplyText) {
-        $("#outSats").textContent = "Ꞩ0.00";
+        $("#outSats").textContent = "丰0.00";
         $("#outBch").textContent = "Ƀ0.00";
         $("#outUsd").textContent = currentUsdRate === null ? "Unavailable" : "$0.00";
         return;
@@ -2890,7 +2890,7 @@ const figures = [
         return;
       }
 
-      $("#outSats").textContent = `Ꞩ${formatNumber(sats)}`;
+      $("#outSats").textContent = `丰${formatNumber(sats)}`;
       $("#outBch").textContent = `Ƀ${formatNumber(bch)}`;
 
       if (currentUsdRate === null || !Number.isFinite(currentUsdRate)) {
