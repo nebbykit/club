@@ -1633,21 +1633,92 @@
   </div>
 
 <div class="overlay" id="consensusOverlay" aria-hidden="true">
-  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="consensusTitle" tabindex="-1">
+  <section
+    class="dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="consensusTitle"
+    tabindex="-1"
+  >
     <button class="close-button" type="button" aria-label="Close">×</button>
+
     <header class="dialog-header">
       <h2 id="consensusTitle">How network<br>consensus works</h2>
-      <p>Protocol changes happen through public discussion, software, and voluntary adoption.</p>
+      <p>
+        Consensus changes are proposed, evaluated, and adopted through an open,
+        voluntary process.
+      </p>
     </header>
+
     <div class="dialog-body">
       <ol class="steps">
-        <li><div><strong>Discuss an idea</strong><span>Community members and developers discuss proposals in public forums such as <a href="https://bitcoincashresearch.org/" target="_blank" rel="noopener noreferrer">BitcoinCashResearch.org</a>.</span></div></li>
-        <li><div><strong>Document and review it</strong><span>Proposals are recorded through the <a href="https://gitlab.com/im_uname/cash-improvement-proposals/-/blob/master/CHIPs.md" target="_blank" rel="noopener noreferrer">Cash Improvement Proposals process</a>.</span></div></li>
-        <li><div><strong>Build and test</strong><span>Software teams may implement proposals and test them before activation.</span></div></li>
-        <li><div><strong>Participants choose</strong><span>Users, businesses, exchanges, and operators independently choose which software and rules they support. With a hard fork, operators voluntarily choose to run new software; no fork automatically overrides their choice.</span></div></li>
-        <li><div><strong>Nodes validate</strong><span>Each node checks blocks and transactions against rules in its software.</span></div></li>
+        <li>
+          <div>
+            <strong>Discuss a proposal</strong>
+            <span>
+              Proponents discuss ideas publicly with developers and other
+              members of the ecosystem, including in forums such as
+              <a
+                href="https://bitcoincashresearch.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >BitcoinCashResearch.org</a>.
+            </span>
+          </div>
+        </li>
+
+        <li>
+          <div>
+            <strong>Document and evaluate it</strong>
+            <span>
+              A Cash Improvement Proposal (CHIP) describes the proposed change,
+              its motivation, technical details, risks, benefits, alternatives,
+              and relevant stakeholders. The proposal is evaluated through
+              public review and consensus-building.
+            </span>
+          </div>
+        </li>
+
+        <li>
+          <div>
+            <strong>Implement and test</strong>
+            <span>
+              If development teams choose to pursue the proposal, they can
+              implement it and make the software available for testing and
+              review. Implementations and test results help inform stakeholders’
+              evaluation.
+            </span>
+          </div>
+        </li>
+
+        <li>
+          <div>
+            <strong>Build support and decide</strong>
+            <span>
+              Proponents seek informed support from relevant stakeholders,
+              while node teams independently decide what to implement. Users,
+              businesses, miners, and service operators choose which software
+              and rules to support; adoption is voluntary, not imposed.
+            </span>
+          </div>
+        </li>
+
+        <li>
+          <div>
+            <strong>Nodes enforce their rules</strong>
+            <span>
+              Each node validates blocks and transactions according to the
+              consensus rules in the software it runs.
+            </span>
+          </div>
+        </li>
       </ol>
-      <p class="consensus-note">Hard-fork coordination makes active, voluntary software choice imperative to changing rules. Sats can support a voluntary, peer-to-peer regenerative monetary system, in contrast to degenerative, debt-based fiat.</p>
+
+      <p class="consensus-note">
+        The CHIP process is persuasive, not coercive: it provides a structured
+        way to evaluate proposals and build support, but cannot compel a
+        development team or network participant to adopt a change.
+      </p>
     </div>
   </section>
 </div>
