@@ -14,7 +14,7 @@
 
   <script>
     try {
-      const savedTheme = localStorage.getItem("nebby-theme");
+       savedTheme = localStorage.getItem("nebby-theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         document.documentElement.dataset.theme = savedTheme;
       }
@@ -2093,12 +2093,16 @@ const figures = [
   { href: "https://www.coin-spectrum.com/", src: "https://www.google.com/s2/favicons?domain=coin-spectrum.com&sz=128", caption: "CoinSpectrum", detail: "Explore & Track", description: "Compare crypto market rankings, market caps, and hashrates.", categories: ["Explore & Track"] },
   { href: "https://2miners.com/solo-bch-mining-pool", src: "https://www.google.com/s2/favicons?domain=2miners.com&sz=128", caption: "2Miners BCH Solo Pool", detail: "Build & Run BCH", description: "Mine BCH solo and keep the block reward.", categories: ["Build & Run BCH"] },
   { href: "https://bch.solopool.org/", src: "https://www.google.com/s2/favicons?domain=solopool.org&sz=128", caption: "BCH Solo Pool", detail: "Build & Run BCH", description: "Solo mine BCH for a chance at the full block reward.", categories: ["Build & Run BCH"] },
-  { href: "https://bitcoincashnode.org/en/", src: "https://www.google.com/s2/favicons?domain=bitcoincashnode.org&sz=128", caption: "Bitcoin Cash Node (BCHN)", detail: "Build & Run BCH", description: "Open-source, miner-friendly BCH full node.", categories: ["Build & Run BCH"] },
+
+  /* Bitcoin Cash node implementations */
+  { href: "https://bitcoincashnode.org/en/", src: "https://www.google.com/s2/favicons?domain=bitcoincashnode.org&sz=128", caption: "Bitcoin Cash Node (BCHN)", detail: "Build & Run BCH", description: "Open-source Bitcoin Cash full-node implementation.", categories: ["Build & Run BCH"], labels: ["Node implementation"] },
+  { href: "https://www.bitcoinunlimited.info/", src: "https://www.google.com/s2/favicons?domain=bitcoinunlimited.info&sz=128", caption: "Bitcoin Unlimited", detail: "Build & Run BCH", description: "Bitcoin Cash node software and tools for running a node.", categories: ["Build & Run BCH"], labels: ["Node implementation"] },
+  { href: "https://bitcoinverde.org/", src: "https://www.google.com/s2/favicons?domain=bitcoinverde.org&sz=128", caption: "Bitcoin Verde", detail: "Build & Run BCH", description: "Independent Bitcoin Cash full-node implementation written in Java.", categories: ["Build & Run BCH"], labels: ["Node implementation", "Java"] },
+  { href: "https://kth.cash/", src: "https://i.postimg.cc/x18d9jt0/knuth.jpg", caption: "Knuth (KTH)", detail: "Build & Run BCH", description: "Bitcoin Cash node implementation with developer tools and libraries.", categories: ["Build & Run BCH"], labels: ["Node implementation"] },
+  { href: "https://flowee.org/", src: "https://www.google.com/s2/favicons?domain=flowee.org&sz=128", caption: "Flowee The Hub", detail: "Build & Run BCH", description: "Bitcoin Cash node software with services and tools for applications.", categories: ["Build & Run BCH"], labels: ["Node implementation"] },
+
   { href: "https://fulcrumserver.org/", src: "https://www.google.com/s2/favicons?domain=fulcrumserver.org&sz=128", caption: "Fulcrum", detail: "Build & Run BCH", description: "Fast Electrum-compatible server for BCH and other chains.", categories: ["Build & Run BCH"] },
-  { href: "https://kth.cash/", src: "https://i.postimg.cc/x18d9jt0/knuth.jpg", caption: "Knuth", detail: "Build & Run BCH", description: "High-performance BCH node with multi-language libraries.", categories: ["Build & Run BCH"] },
   { href: "https://bchd.cash/", src: "https://www.google.com/s2/favicons?domain=bchd.cash&sz=128", caption: "BCHD", detail: "Build & Run BCH", description: "Go-based BCH full node with indexing and gRPC API.", categories: ["Build & Run BCH"] },
-  { href: "https://flowee.org/", src: "https://www.google.com/s2/favicons?domain=flowee.org&sz=128", caption: "Flowee the Hub", detail: "Build & Run BCH", description: "BCH node with payment APIs, indexing, and testing tools.", categories: ["Build & Run BCH"] },
-  { href: "https://bitcoinverde.org/", src: "https://www.google.com/s2/favicons?domain=bitcoinverde.org&sz=128", caption: "Bitcoin Verde", detail: "Build & Run BCH", description: "Java-based BCH node, explorer, and developer library.", categories: ["Build & Run BCH"] },
   { href: "https://github.com/PayButton/bchc", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "BCHC", detail: "Build & Run BCH", description: "High-performance BCH node and application indexer.", categories: ["Build & Run BCH"] },
 
   { href: "https://t.me/furuplay", src: "https://i.postimg.cc/3JPZQF0p/rockpaperscissors.jpg", caption: "Furu Play", detail: "Games & Gambling", description: "Telegram group for FURU, Rock, Paper, Scissors.", categories: ["Games & Gambling"] },
@@ -2149,7 +2153,7 @@ const figures = [
     description: "In a world where everything feels disposable, Doginal Dogs proves that some things are meant to last.",
     categories: ["DeFi & CashTokens"],
     labels: ["BCH → DOGE", "Cross-chain"]
-  },
+  }
   
 ];
 
