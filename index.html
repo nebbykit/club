@@ -14,7 +14,7 @@
 
   <script>
     try {
-       savedTheme = localStorage.getItem("nebby-theme");
+      const savedTheme = localStorage.getItem("nebby-theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         document.documentElement.dataset.theme = savedTheme;
       }
@@ -89,7 +89,6 @@
       outline-offset: 2px;
     }
 
-    /* Hide pointer-only focus boxes while preserving keyboard focus indicators. */
     :where(button, a, input, textarea, select, [tabindex]):focus:not(:focus-visible) {
       outline: none;
       box-shadow: none;
@@ -99,7 +98,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Prevent accidental text-selection blocks on non-editable interface elements. */
     button,
     .project-card,
     .project-logo,
@@ -429,7 +427,6 @@
       font-size: 10px;
     }
 
-    /* Full-width status row prevents update times from being clipped. */
     .network-stat-status {
       grid-column: 1 / -1;
       grid-row: auto;
@@ -1254,6 +1251,77 @@
     .calc-result strong { display: block; overflow-wrap: anywhere; color: var(--blue); font: 600 14px "Manrope", sans-serif; }
     .rate-status { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
 
+    /* BCH past-24-hour fee subsidy calculator */
+    .fee-calculator-dialog { width: min(100%, 500px); }
+
+    .fee-calc-card {
+      margin: 12px 0 0;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--page);
+    }
+
+    .fee-calc-card label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .fee-calc-card input {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 13px "DM Mono", monospace;
+    }
+
+    .fee-calc-card input::placeholder { color: var(--muted); }
+
+    .fee-calc-card button {
+      min-height: 36px;
+      margin-top: 10px;
+      padding: 7px 11px;
+      border: 1px solid var(--blue);
+      border-radius: 6px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fee-calc-card button:disabled { opacity: .6; cursor: wait; }
+
+    .fee-calc-help,
+    .fee-calc-status {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .fee-calc-results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .fee-calc-result-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .fee-calc-value {
+      margin-top: 3px;
+      color: var(--blue);
+      font: 700 19px "DM Mono", monospace;
+      overflow-wrap: anywhere;
+    }
+
     #backTop {
       position: fixed;
       right: 18px;
@@ -1445,6 +1513,7 @@
         gap: 9px;
       }
 
+      .fee-calc-value { font-size: 17px; }
       .support-footer { align-items: stretch; flex-direction: column; }
       .support-actions { width: 100%; }
       .support-actions button { flex: 1; }
@@ -1516,6 +1585,11 @@
               <button class="toolkit-item" id="quickCalculator" type="button">
                 <strong>Token calculator</strong>
                 <small>Estimate market cap</small>
+              </button>
+
+              <button class="toolkit-item" id="feeSubsidyCalculatorButton" type="button">
+                <strong>Fee subsidy</strong>
+                <small>Compare BCH to 24-hour fees</small>
               </button>
 
               <button class="toolkit-item" id="heroSupport" type="button">
@@ -1632,95 +1706,85 @@
     </footer>
   </div>
 
-<div class="overlay" id="consensusOverlay" aria-hidden="true">
-  <section
-    class="dialog"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="consensusTitle"
-    tabindex="-1"
-  >
-    <button class="close-button" type="button" aria-label="Close">×</button>
+  <div class="overlay" id="consensusOverlay" aria-hidden="true">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="consensusTitle" tabindex="-1">
+      <button class="close-button" type="button" aria-label="Close">×</button>
 
-    <header class="dialog-header">
-      <h2 id="consensusTitle">How network<br>consensus works</h2>
-      <p>
-        Consensus changes are proposed, evaluated, and adopted through an open,
-        voluntary process.
-      </p>
-    </header>
+      <header class="dialog-header">
+        <h2 id="consensusTitle">How network<br>consensus works</h2>
+        <p>
+          Consensus changes are proposed, evaluated, and adopted through an open,
+          voluntary process.
+        </p>
+      </header>
 
-    <div class="dialog-body">
-      <ol class="steps">
-        <li>
-          <div>
-            <strong>Discuss a proposal</strong>
-            <span>
-              Proponents discuss ideas publicly with developers and other
-              members of the ecosystem, including in forums such as
-              <a
-                href="https://bitcoincashresearch.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >BitcoinCashResearch.org</a>.
-            </span>
-          </div>
-        </li>
+      <div class="dialog-body">
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Discuss a proposal</strong>
+              <span>
+                Proponents discuss ideas publicly with developers and other
+                members of the ecosystem, including in forums such as
+                <a href="https://bitcoincashresearch.org/" target="_blank" rel="noopener noreferrer">BitcoinCashResearch.org</a>.
+              </span>
+            </div>
+          </li>
 
-        <li>
-          <div>
-            <strong>Document and evaluate it</strong>
-            <span>
-              A Cash Improvement Proposal (CHIP) describes the proposed change,
-              its motivation, technical details, risks, benefits, alternatives,
-              and relevant stakeholders. The proposal is evaluated through
-              public review and consensus-building.
-            </span>
-          </div>
-        </li>
+          <li>
+            <div>
+              <strong>Document and evaluate it</strong>
+              <span>
+                A Cash Improvement Proposal (CHIP) describes the proposed change,
+                its motivation, technical details, risks, benefits, alternatives,
+                and relevant stakeholders. The proposal is evaluated through
+                public review and consensus-building.
+              </span>
+            </div>
+          </li>
 
-        <li>
-          <div>
-            <strong>Implement and test</strong>
-            <span>
-              If development teams choose to pursue the proposal, they can
-              implement it and make the software available for testing and
-              review. Implementations and test results help inform stakeholders’
-              evaluation.
-            </span>
-          </div>
-        </li>
+          <li>
+            <div>
+              <strong>Implement and test</strong>
+              <span>
+                If development teams choose to pursue the proposal, they can
+                implement it and make the software available for testing and
+                review. Implementations and test results help inform stakeholders’
+                evaluation.
+              </span>
+            </div>
+          </li>
 
-        <li>
-          <div>
-            <strong>Build support and decide</strong>
-            <span>
-              Proponents seek informed support from relevant stakeholders,
-              while node teams independently decide what to implement. Operators choose which software
-              and rules to support; adoption is voluntary, not imposed.
-            </span>
-          </div>
-        </li>
+          <li>
+            <div>
+              <strong>Build support and decide</strong>
+              <span>
+                Proponents seek informed support from relevant stakeholders,
+                while node teams independently decide what to implement. Operators choose which software
+                and rules to support; adoption is voluntary, not imposed.
+              </span>
+            </div>
+          </li>
 
-        <li>
-          <div>
-            <strong>Nodes enforce their rules</strong>
-            <span>
-              Each node validates blocks and transactions according to the
-              consensus rules in the software it runs.
-            </span>
-          </div>
-        </li>
-      </ol>
+          <li>
+            <div>
+              <strong>Nodes enforce their rules</strong>
+              <span>
+                Each node validates blocks and transactions according to the
+                consensus rules in the software it runs.
+              </span>
+            </div>
+          </li>
+        </ol>
 
-      <p class="consensus-note">
-        The CHIP process is persuasive, not coercive: it provides a structured
-        way to evaluate proposals and build support, but cannot compel a
-        development team or network participant to adopt a change.
-      </p>
-    </div>
-  </section>
-</div>
+        <p class="consensus-note">
+          The CHIP process is persuasive, not coercive: it provides a structured
+          way to evaluate proposals and build support, but cannot compel a
+          development team or network participant to adopt a change.
+        </p>
+      </div>
+    </section>
+  </div>
 
   <div class="overlay" id="supportOverlay" aria-hidden="true">
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="supportTitle" tabindex="-1">
@@ -1790,10 +1854,53 @@
     </section>
   </div>
 
+  <div class="overlay" id="feeSubsidyOverlay" aria-hidden="true">
+    <section class="dialog fee-calculator-dialog" role="dialog" aria-modal="true" aria-labelledby="feeSubsidyTitle" tabindex="-1">
+      <button class="close-button" type="button" aria-label="Close">×</button>
+      <header class="dialog-header">
+        <h2 id="feeSubsidyTitle">BCH fee subsidy calculator</h2>
+        <p>Compare an amount of BCH with the transaction fees paid across the past 24 hours.</p>
+      </header>
+      <div class="dialog-body">
+        <section class="fee-calc-card">
+          <label for="subsidyAmount">How much BCH would you like to use?</label>
+          <input
+            id="subsidyAmount"
+            type="number"
+            min="0"
+            step="any"
+            value="0"
+            inputmode="decimal"
+            aria-describedby="subsidyHelp"
+          >
+          <p id="subsidyHelp" class="fee-calc-help">Enter the amount in BCH. This calculator uses recent BCH block fee data.</p>
+          <button id="refreshFeeData" type="button">Update 24-hour fees</button>
+          <p id="feeDataStatus" class="fee-calc-status" role="status" aria-live="polite">Loading BCH data…</p>
+        </section>
+
+        <section class="fee-calc-card fee-calc-results" aria-live="polite" aria-label="Fee subsidy comparison">
+          <div>
+            <div class="fee-calc-result-label">Transaction fees paid in the past 24 hours</div>
+            <div id="totalFeesBch" class="fee-calc-value">— BCH</div>
+          </div>
+          <div>
+            <div class="fee-calc-result-label">Amount entered</div>
+            <div id="enteredSubsidyBch" class="fee-calc-value">0 BCH</div>
+          </div>
+          <div>
+            <div class="fee-calc-result-label">Share of 24-hour fees covered</div>
+            <div id="coveredFeesPercent" class="fee-calc-value">—%</div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
   <button id="backTop" type="button" aria-label="Back to top" hidden>↑</button>
 
   <script>
     "use strict";
+
 const figures = [
   { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets & Security", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets & Security"] },
   { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets & Security", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets & Security"] },
@@ -2809,6 +2916,12 @@ const figures = [
       window.setTimeout(() => $("#tokenPrice").focus({ preventScroll: true }), 0);
     });
 
+    $("#feeSubsidyCalculatorButton").addEventListener("click", event => {
+      openOverlay("feeSubsidyOverlay", event.currentTarget);
+      if (feeSubsidyBch === null) fetchFeeSubsidyData();
+      window.setTimeout(() => $("#subsidyAmount").focus({ preventScroll: true }), 0);
+    });
+
     document.querySelectorAll(".overlay").forEach(overlay => {
       $(".close-button", overlay).addEventListener("click", () => closeOverlay(overlay));
 
@@ -3124,6 +3237,106 @@ const figures = [
       scheduleNextPriceRefresh();
       loadAddressCount();
     });
+
+    /* BCH fee subsidy calculator */
+    const FEE_BLOCKS_API = "https://api.blockchair.com/bitcoin-cash/blocks";
+    const FEE_WINDOW_MS = 24 * 60 * 60 * 1000;
+    let feeSubsidyBch = null;
+    let feeLoadPromise = null;
+
+    function formatBchAmount(value) {
+      return `${value.toFixed(8)} BCH`;
+    }
+
+    function updateFeeSubsidyComparison() {
+      const input = $("#subsidyAmount");
+      const amount = Number(input.value);
+
+      if (!Number.isFinite(amount) || amount < 0 || input.value.trim() === "") {
+        $("#enteredSubsidyBch").textContent = "Please enter a valid amount";
+        $("#coveredFeesPercent").textContent = "—%";
+        return;
+      }
+
+      $("#enteredSubsidyBch").textContent = formatBchAmount(amount);
+
+      if (feeSubsidyBch === null) return;
+
+      const percent = feeSubsidyBch === 0 ? 0 : (amount / feeSubsidyBch) * 100;
+      $("#coveredFeesPercent").textContent = `${percent.toFixed(2)}%`;
+    }
+
+    async function fetchFeeSubsidyData() {
+      if (feeLoadPromise) return feeLoadPromise;
+
+      const status = $("#feeDataStatus");
+      const refreshButton = $("#refreshFeeData");
+      refreshButton.disabled = true;
+      status.textContent = "Getting recent BCH block data…";
+
+      feeLoadPromise = (async () => {
+        const blocks = [];
+        const cutoff = Date.now() - FEE_WINDOW_MS;
+
+        for (let offset = 0; offset < 3000; offset += 100) {
+          const url = new URL(FEE_BLOCKS_API);
+          url.searchParams.set("limit", "100");
+          url.searchParams.set("offset", String(offset));
+          url.searchParams.set("s", "id(desc)");
+
+          const response = await fetchWithTimeout(url.toString(), 15000);
+          const data = await response.json();
+
+          if (!Array.isArray(data.data)) {
+            throw new Error("The data service returned an unexpected response.");
+          }
+
+          blocks.push(...data.data);
+
+          const oldest = data.data[data.data.length - 1];
+
+          if (!oldest || Date.parse(oldest.time) <= cutoff || data.data.length < 100) {
+            break;
+          }
+        }
+
+        const now = Date.now();
+        const recentBlocks = blocks.filter(block => {
+          const time = Date.parse(block.time);
+          return Number.isFinite(time) && time >= cutoff && time <= now;
+        });
+
+        if (!recentBlocks.length) {
+          throw new Error("No BCH blocks were found from the past 24 hours.");
+        }
+
+        const totalSatoshis = recentBlocks.reduce(
+          (total, block) => total + Number(block.fee_total || 0),
+          0
+        );
+
+        if (!Number.isFinite(totalSatoshis) || totalSatoshis < 0) {
+          throw new Error("The block fee data was invalid.");
+        }
+
+        feeSubsidyBch = totalSatoshis / SATS_PER_BCH;
+        $("#totalFeesBch").textContent = formatBchAmount(feeSubsidyBch);
+        status.textContent =
+          `Calculated from ${recentBlocks.length} blocks found in the past 24 hours.`;
+        updateFeeSubsidyComparison();
+      })().catch(error => {
+        console.error("Could not load BCH fee data:", error);
+        status.textContent = `Could not load the fee data: ${error.message || "Please try again."}`;
+      }).finally(() => {
+        refreshButton.disabled = false;
+        feeLoadPromise = null;
+      });
+
+      return feeLoadPromise;
+    }
+
+    $("#subsidyAmount").addEventListener("input", updateFeeSubsidyComparison);
+    $("#refreshFeeData").addEventListener("click", fetchFeeSubsidyData);
 
     /* Solo operator payment list */
     function validateBchAmount(input) {
@@ -3628,6 +3841,7 @@ const figures = [
     renderCards(shuffle(figures));
     updateCalculator();
     updateSatsDisplay();
+    updateFeeSubsidyComparison();
     setVolatilityMode();
 
     const cachedRate = readCachedRate();
