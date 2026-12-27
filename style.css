@@ -10,16 +10,13 @@
   --blue-soft: #142b91;
   --mint: #19ff72;
   --mint-soft: #103e58;
-  --purple: #a78bfa;
-  --purple-bright: #c4b5fd;
-  --purple-soft: #30245f;
-  --pink: #e879c9;
-  --pink-bright: #f2a6df;
-  --pink-soft: #482653;
+  --pink: #ff4fd8;
+  --pink-bright: #ff7be5;
+  --pink-soft: #54206d;
   --gold-soft: #44336e;
   --shadow: 0 6px 18px rgba(3, 5, 40, .35);
   --shade: rgba(3, 5, 32, .84);
-  --focus: #c4b5fd;
+  --focus: #ff7be5;
   --danger: #ff6b9d;
 }
 
@@ -35,16 +32,13 @@ html[data-theme="light"] {
   --blue-soft: #d5eaff;
   --mint: #00a94f;
   --mint-soft: #d5ffe4;
-  --purple: #7250c8;
-  --purple-bright: #6240b8;
-  --purple-soft: #ece5ff;
-  --pink: #c84fae;
-  --pink-bright: #ad3e97;
-  --pink-soft: #fae9f6;
+  --pink: #d91bc3;
+  --pink-bright: #b800a6;
+  --pink-soft: #ffe0f7;
   --gold-soft: #fff1cd;
   --shadow: 0 6px 18px rgba(47, 75, 151, .1);
   --shade: rgba(13, 20, 66, .65);
-  --focus: #7250c8;
+  --focus: #d91bc3;
   --danger: #c52c64;
 }
 
@@ -562,20 +556,20 @@ html[data-theme="dark"] .moon-icon { display: none; }
   margin-top: 18px;
   padding: clamp(28px, 3.5vw, 48px);
   overflow: hidden;
-  border: 2px solid rgba(196, 181, 253, .72);
+  border: 2px solid rgba(255, 123, 229, .8);
   background-color: #111078;
   background-image:
-    linear-gradient(rgba(167, 139, 250, .055) 1px, transparent 1px),
+    linear-gradient(rgba(255, 79, 216, .09) 1px, transparent 1px),
     linear-gradient(90deg, rgba(53, 199, 255, .07) 1px, transparent 1px),
-    radial-gradient(ellipse at 76% 42%, rgba(25, 255, 114, .22), transparent 28%),
-    radial-gradient(ellipse at 24% 12%, rgba(232, 121, 201, .2), transparent 34%),
-    linear-gradient(135deg, #10106f 0%, #20217f 55%, #075d9f 100%);
+    radial-gradient(ellipse at 76% 42%, rgba(25, 255, 114, .28), transparent 28%),
+    radial-gradient(ellipse at 24% 12%, rgba(255, 79, 216, .42), transparent 34%),
+    linear-gradient(135deg, #10106f 0%, #1728b7 55%, #075d9f 100%);
   background-size: 32px 32px, 32px 32px, auto, auto, auto;
   color: #fff;
   box-shadow:
     0 7px 0 #07092f,
     0 14px 30px rgba(22, 49, 210, .22),
-    0 0 24px rgba(167, 139, 250, .12);
+    0 0 24px rgba(255, 79, 216, .16);
   isolation: isolate;
 }
 
@@ -592,9 +586,9 @@ html[data-theme="dark"] .moon-icon { display: none; }
   right: 15%;
   width: 360px;
   height: 360px;
-  border: 2px solid rgba(196, 181, 253, .35);
+  border: 2px solid rgba(255, 123, 229, .45);
   box-shadow:
-    0 0 0 18px rgba(167, 139, 250, .09),
+    0 0 0 18px rgba(243, 75, 255, .12),
     0 0 0 38px rgba(53, 199, 255, .08);
   transform: rotate(15deg);
 }
@@ -604,7 +598,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
   bottom: -155px;
   width: 310px;
   height: 310px;
-  background: linear-gradient(135deg, transparent 38%, rgba(232, 121, 201, .2));
+  background: linear-gradient(135deg, transparent 38%, rgba(255, 79, 216, .36));
 }
 
 .hero-copy {
@@ -623,9 +617,9 @@ html[data-theme="dark"] .moon-icon { display: none; }
   gap: 8px;
   margin: 0;
   padding: 7px 11px;
-  border: 1px solid rgba(196, 181, 253, .62);
+  border: 1px solid rgba(255, 123, 229, .75);
   background: rgba(8, 11, 61, .62);
-  color: #eee9ff;
+  color: #ffe1f8;
   font: 500 11px "DM Mono", monospace;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -636,7 +630,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
   height: 7px;
   flex: 0 0 7px;
   background: var(--pink-bright);
-  box-shadow: 0 0 9px color-mix(in srgb, var(--pink) 70%, transparent);
+  box-shadow: 0 0 9px var(--pink);
   content: "";
 }
 
@@ -657,8 +651,8 @@ html[data-theme="dark"] .moon-icon { display: none; }
 .hero h1 .hero-accent {
   color: var(--pink-bright);
   text-shadow:
-    3px 3px 0 #493a8a,
-    0 0 18px rgba(232, 121, 201, .24);
+    3px 3px 0 #632eab,
+    0 0 18px rgba(255, 79, 216, .42);
 }
 
 .hero-description {
@@ -700,7 +694,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
   height: auto;
   padding: 0;
   overflow: hidden;
-  border: 2px solid rgba(196, 181, 253, .78);
+  border: 2px solid rgba(255, 123, 229, .9);
   background: rgba(255, 255, 255, .12);
   box-shadow: 6px 7px 0 rgba(3, 5, 40, .45);
   transform-style: preserve-3d;
@@ -747,7 +741,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
   box-shadow:
     6px 7px 0 rgba(3, 5, 40, .5),
     0 0 0 2px var(--pink),
-    0 0 18px rgba(232, 121, 201, .28);
+    0 0 18px rgba(255, 79, 216, .4);
   transform: translate(-50%,-50%) translateZ(70px) rotateY(0deg) rotateX(0deg) scale(1.04);
 }
 
@@ -793,7 +787,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
 .carousel-dot[aria-current="true"] {
   width: 19px;
   background: var(--pink-bright);
-  box-shadow: 0 0 10px rgba(232, 121, 201, .45);
+  box-shadow: 0 0 10px rgba(255, 79, 216, .7);
 }
 
 .carousel-count {
@@ -930,8 +924,8 @@ html[data-theme="dark"] .moon-icon { display: none; }
 
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: var(--card-accent, var(--purple));
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--card-accent, var(--purple)) 45%, #000);
+  border-color: var(--card-accent, var(--pink));
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--card-accent, var(--pink)) 45%, #000);
 }
 
 @keyframes card-in {
@@ -948,7 +942,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--surface-alt);
-  color: var(--card-accent, var(--purple));
+  color: var(--card-accent, var(--pink));
   font: 700 16px "Manrope", sans-serif;
 }
 
@@ -1067,7 +1061,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
   width: min(100%, 600px);
   max-height: 90vh;
   overflow: auto;
-  border: 2px solid var(--purple);
+  border: 2px solid var(--pink);
   background: var(--surface);
   box-shadow: 7px 7px 0 rgba(3, 5, 40, .5);
   animation: dialog-in .2s ease-out;
@@ -1141,8 +1135,8 @@ html[data-theme="dark"] .moon-icon { display: none; }
   width: 25px;
   height: 25px;
   place-items: center;
-  background: var(--purple-soft);
-  color: var(--purple-bright);
+  background: var(--pink-soft);
+  color: var(--pink-bright);
   content: counter(step);
   font: 11px "DM Mono", monospace;
 }
@@ -1367,7 +1361,7 @@ html[data-theme="dark"] .moon-icon { display: none; }
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 2px solid #f6c5e9;
+  border: 2px solid #ffd0f4;
   background: var(--pink);
   color: #25072b;
   font-size: 17px;
